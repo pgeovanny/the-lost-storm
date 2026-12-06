@@ -5,8 +5,8 @@ import { readyToRepeat } from '../../sim/world/skills.ts';
 
 type Doctrine = 'balanced' | 'offense' | 'control' | 'boss' | 'safe';
 const orders: Readonly<Record<Doctrine, readonly number[]>> = {
-  balanced: [1, 2, 3, 4, 0], offense: [4, 3, 1, 2, 0], control: [1, 3, 2, 4, 0],
-  boss: [4, 2, 3, 1, 0], safe: [1, 0, 2, 3, 4],
+  balanced: [2, 7, 1, 6, 3, 8, 9, 0], offense: [9, 8, 7, 2, 1, 6, 3, 0], control: [6, 2, 7, 8, 1, 3, 9, 0],
+  boss: [9, 8, 2, 7, 1, 3, 0], safe: [4, 2, 1, 7, 6, 0],
 };
 const labels: Readonly<Record<Doctrine, string>> = {
   balanced: 'Adaptativa', offense: 'Explosão', control: 'Controle de grupos', boss: 'Chefe', safe: 'Sobrevivência',
@@ -18,7 +18,7 @@ export function createEldraHunt(world: World, send: (command: Command) => void):
   panel.hidden = true;
   panel.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:70;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;background:#101b24ee;color:#eadab2;border:1px solid #9b8558;border-radius:7px;padding:7px 10px;font:600 12px system-ui;box-shadow:0 3px 12px #0008';
   const title = document.createElement('strong');
-  title.textContent = 'ELDRA • 0.2.0';
+  title.textContent = 'ELDRA • 0.3.0';
   panel.append(title);
   const toggle = document.createElement('button');
   toggle.textContent = 'Caça [B]: OFF';

@@ -103,8 +103,32 @@
       "level": 1
     },
     {
+      "skill": "eldra_impeto",
+      "level": 3
+    },
+    {
+      "skill": "eldra_queda",
+      "level": 8
+    },
+    {
       "skill": "eldra_ruina",
-      "level": 4
+      "level": 12
+    },
+    {
+      "skill": "eldra_egide",
+      "level": 18
+    },
+    {
+      "skill": "eldra_vortice",
+      "level": 22
+    },
+    {
+      "skill": "eldra_fratura",
+      "level": 30
+    },
+    {
+      "skill": "eldra_ascensao",
+      "level": 45
     }
   ],
   "skillBar": [
@@ -131,14 +155,14 @@
       "label": "R"
     },
     {
-      "skill": null,
+      "skill": "eldra_impeto",
       "bindings": [
         "KeyF"
       ],
       "label": "F"
     },
     {
-      "skill": null,
+      "skill": "eldra_egide",
       "bindings": [
         "KeyZ"
       ],
@@ -152,12 +176,32 @@
       "label": "Espaço"
     },
     {
-      "skill": "ember_swift",
+      "skill": "eldra_vortice",
       "bindings": [
         "KeyX"
       ],
-      "label": "X",
-      "whenLearned": true
+      "label": "X"
+    },
+    {
+      "skill": "eldra_queda",
+      "bindings": [
+        "KeyV"
+      ],
+      "label": "V"
+    },
+    {
+      "skill": "eldra_fratura",
+      "bindings": [
+        "KeyT"
+      ],
+      "label": "T"
+    },
+    {
+      "skill": "eldra_ascensao",
+      "bindings": [
+        "KeyG"
+      ],
+      "label": "G"
     }
   ],
   "xp": {

@@ -2241,7 +2241,7 @@
   },
   {
     "id": "timekeeper_gatekeeper",
-    "name": "Guardião de Varda",
+    "name": "Guardião de Cristal",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -2274,7 +2274,7 @@
       "keeper_gloves"
     ],
     "boss": {
-      "title": "Timekeeper",
+      "title": "Guardião de Varda",
       "phases": [
         {
           "below": 1,
@@ -4883,5 +4883,102 @@
     "tint": "#fff4e6",
     "gear": [],
     "wear": []
+  },
+  {
+    "id": "eldra_carapaca",
+    "name": "Carapaça de Varda",
+    "rig": "spider",
+    "bodyMaterial": "chitin",
+    "faction": "beasts",
+    "scale": 1,
+    "radius": 0.8,
+    "life": 35,
+    "damageMin": 3,
+    "damageMax": 6,
+    "moveSpeed": 1.9,
+    "xp": 18,
+    "aggroRadius": 11,
+    "behaviour": {
+      "type": "ambush",
+      "spring": 4.5
+    },
+    "skill": "spider_leap",
+    "loot": {
+      "goldChance": 0.4,
+      "goldMin": 2,
+      "goldMax": 8,
+      "itemChance": 0.16
+    },
+    "color": "#c9b48a",
+    "tint": "#667f59",
+    "gear": [],
+    "wear": []
+  },
+  {
+    "id": "eldra_lobo",
+    "name": "Lobo de Musgo",
+    "rig": "wolf",
+    "bodyMaterial": "hide",
+    "faction": "beasts",
+    "scale": 1,
+    "radius": 0.6,
+    "life": 42,
+    "damageMin": 4,
+    "damageMax": 7,
+    "moveSpeed": 6.2,
+    "xp": 14,
+    "aggroRadius": 11,
+    "behaviour": {
+      "type": "stalker",
+      "orbitRange": 5
+    },
+    "skill": "wolf_pounce",
+    "loot": {
+      "goldChance": 0.4,
+      "goldMin": 2,
+      "goldMax": 7,
+      "itemChance": 0.15
+    },
+    "color": "#c9b48a",
+    "tint": "#829278",
+    "gear": [],
+    "wear": []
+  },
+  {
+    "id": "eldra_broto",
+    "name": "Broto de Éter",
+    "rig": "unfinished_taker",
+    "bodyMaterial": "flesh",
+    "faction": "unfinished",
+    "scale": 1,
+    "radius": 0.5,
+    "life": 44,
+    "damageMin": 4,
+    "damageMax": 7,
+    "moveSpeed": 6.6,
+    "xp": 13,
+    "aggroRadius": 11,
+    "behaviour": {
+      "type": "stalker",
+      "orbitRange": 5
+    },
+    "skill": "taker_snatch",
+    "poise": {
+      "knockback": 0.3,
+      "stagger": 0.3
+    },
+    "loot": {
+      "goldChance": 0.55,
+      "goldMin": 3,
+      "goldMax": 8,
+      "itemChance": 0.18
+    },
+    "color": "#d08a5a",
+    "tint": "#79a589",
+    "gear": [],
+    "wear": [
+      "patched_tunic",
+      "odd_breeches"
+    ]
   }
 ]

@@ -22,6 +22,23 @@
     "rrrrrrrrrrrrrrrrrrrr",
     "  rrrrrrrrrrrrrrrrr ",
     "  rrrrrrr rrrrrr    ",
+    "    sssssppssss     ",
+    "   ssrrrrpprrrsss   ",
+    "  ssrrrrrpprrrrsss  ",
+    "  srrrppppppprrrss  ",
+    "  srrrpprpprprrrss  ",
+    "  sssrpprpprprrsss  ",
+    "   ssrppppppprrss   ",
+    "  ssrrrrrpprrrrss   ",
+    "  srrrrrrpprrrrrss  ",
+    "  srrrppppppprrrss  ",
+    "  srrrpprpprprrrss  ",
+    "  ssrrrrrpprrrrsss  ",
+    "   sssssspprssss    ",
+    "    sssrrpprrss     ",
+    "    ssrrrrrrrrs     ",
+    "     srrrrrrrs      ",
+    "      sssssss       ",
     "                    "
   ],
   "floors": {
@@ -135,8 +152,8 @@
     }
   ],
   "playerStart": {
-    "x": 26,
-    "z": 30
+    "x": 40,
+    "z": 122
   },
   "props": [
     {
@@ -273,20 +290,6 @@
       "rotationDegrees": 75
     },
     {
-      "prop": "boulder_2_wide",
-      "x": 48.92,
-      "z": 61.47,
-      "y": -0.05,
-      "rotationDegrees": 30
-    },
-    {
-      "prop": "crag_low_wide",
-      "x": 38.92,
-      "z": 62.39,
-      "y": -0.05,
-      "rotationDegrees": 270
-    },
-    {
       "prop": "rock_4_wide",
       "x": -4.22,
       "z": 43.88,
@@ -306,13 +309,6 @@
       "z": 47.76,
       "y": -0.05,
       "rotationDegrees": 345
-    },
-    {
-      "prop": "crag_a_wide",
-      "x": 35.55,
-      "z": 62.81,
-      "y": -0.05,
-      "rotationDegrees": 165
     },
     {
       "prop": "crag_a_wide",
@@ -343,13 +339,6 @@
       "rotationDegrees": 150
     },
     {
-      "prop": "crag_b_wide",
-      "x": 58.84,
-      "z": 67.63,
-      "y": -0.05,
-      "rotationDegrees": 90
-    },
-    {
       "prop": "crag_a_wide",
       "x": -6.48,
       "z": 36.35,
@@ -362,13 +351,6 @@
       "z": 22.48,
       "y": -0.05,
       "rotationDegrees": 105
-    },
-    {
-      "prop": "crag_b_wide",
-      "x": 46.93,
-      "z": 59.56,
-      "y": -0.05,
-      "rotationDegrees": 60
     },
     {
       "prop": "crag_spire_wide",
@@ -390,13 +372,6 @@
       "z": 43.92,
       "y": -0.05,
       "rotationDegrees": 30
-    },
-    {
-      "prop": "crag_low_wide",
-      "x": 14.94,
-      "z": 60.18,
-      "y": -0.05,
-      "rotationDegrees": 75
     },
     {
       "prop": "crag_a_wide",
@@ -460,13 +435,6 @@
       "z": 60.53,
       "y": -0.05,
       "rotationDegrees": 240
-    },
-    {
-      "prop": "crag_low_wide",
-      "x": 56.21,
-      "z": 65.91,
-      "y": -0.05,
-      "rotationDegrees": 135
     },
     {
       "prop": "rock_4_wide",
@@ -567,13 +535,6 @@
       "rotationDegrees": 105
     },
     {
-      "prop": "crag_b_wide",
-      "x": 52.99,
-      "z": 67.21,
-      "y": -0.05,
-      "rotationDegrees": 300
-    },
-    {
       "prop": "crag_a_wide",
       "x": 89.46,
       "z": 0.57,
@@ -658,20 +619,6 @@
       "rotationDegrees": 30
     },
     {
-      "prop": "crag_low_wide",
-      "x": 61.83,
-      "z": 64.28,
-      "y": -0.05,
-      "rotationDegrees": 150
-    },
-    {
-      "prop": "rock_5_wide",
-      "x": 48.28,
-      "z": 65.67,
-      "y": -0.05,
-      "rotationDegrees": 330
-    },
-    {
       "prop": "crag_b_wide",
       "x": -4.35,
       "z": 0.03,
@@ -714,20 +661,6 @@
       "rotationDegrees": 45
     },
     {
-      "prop": "crag_a_wide",
-      "x": 12.25,
-      "z": 61.45,
-      "y": -0.05,
-      "rotationDegrees": 285
-    },
-    {
-      "prop": "crag_low_wide",
-      "x": 33.09,
-      "z": 59.59,
-      "y": -0.05,
-      "rotationDegrees": 315
-    },
-    {
       "prop": "crag_b_wide",
       "x": 28.62,
       "z": -4.34,
@@ -754,6 +687,188 @@
       "z": 28.29,
       "y": -0.05,
       "rotationDegrees": 300
+    },
+    {
+      "prop": "tree_dead_large",
+      "x": 11,
+      "z": 64,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "tree_dead_medium",
+      "x": 69,
+      "z": 64,
+      "y": 0,
+      "rotationDegrees": 73
+    },
+    {
+      "prop": "mossy_wall_low",
+      "x": 12,
+      "z": 76,
+      "y": 0,
+      "rotationDegrees": 146
+    },
+    {
+      "prop": "tree_dead_large",
+      "x": 68,
+      "z": 77,
+      "y": 0,
+      "rotationDegrees": 219
+    },
+    {
+      "prop": "tree_dead_medium",
+      "x": 9,
+      "z": 89,
+      "y": 0,
+      "rotationDegrees": 292
+    },
+    {
+      "prop": "mossy_wall_low",
+      "x": 70,
+      "z": 89,
+      "y": 0,
+      "rotationDegrees": 5
+    },
+    {
+      "prop": "tree_dead_large",
+      "x": 12,
+      "z": 101,
+      "y": 0,
+      "rotationDegrees": 78
+    },
+    {
+      "prop": "tree_dead_medium",
+      "x": 68,
+      "z": 104,
+      "y": 0,
+      "rotationDegrees": 151
+    },
+    {
+      "prop": "mossy_wall_low",
+      "x": 18,
+      "z": 115,
+      "y": 0,
+      "rotationDegrees": 224
+    },
+    {
+      "prop": "tree_dead_large",
+      "x": 62,
+      "z": 116,
+      "y": 0,
+      "rotationDegrees": 297
+    },
+    {
+      "prop": "tree_dead_medium",
+      "x": 29,
+      "z": 119,
+      "y": 0,
+      "rotationDegrees": 10
+    },
+    {
+      "prop": "mossy_wall_low",
+      "x": 52,
+      "z": 119,
+      "y": 0,
+      "rotationDegrees": 83
+    },
+    {
+      "prop": "tree_dead_large",
+      "x": 15,
+      "z": 70,
+      "y": 0,
+      "rotationDegrees": 156
+    },
+    {
+      "prop": "tree_dead_medium",
+      "x": 65,
+      "z": 70,
+      "y": 0,
+      "rotationDegrees": 229
+    },
+    {
+      "prop": "mossy_wall_low",
+      "x": 17,
+      "z": 93,
+      "y": 0,
+      "rotationDegrees": 302
+    },
+    {
+      "prop": "tree_dead_large",
+      "x": 63,
+      "z": 93,
+      "y": 0,
+      "rotationDegrees": 15
+    },
+    {
+      "prop": "tree_dead_medium",
+      "x": 20,
+      "z": 108,
+      "y": 0,
+      "rotationDegrees": 88
+    },
+    {
+      "prop": "mossy_wall_low",
+      "x": 60,
+      "z": 108,
+      "y": 0,
+      "rotationDegrees": 161
+    },
+    {
+      "prop": "castle_column_broken",
+      "x": 16,
+      "z": 62,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "rock_4_wide",
+      "x": 64,
+      "z": 62,
+      "y": 0,
+      "rotationDegrees": 45
+    },
+    {
+      "prop": "castle_column_broken",
+      "x": 16,
+      "z": 86,
+      "y": 0,
+      "rotationDegrees": 90
+    },
+    {
+      "prop": "rock_4_wide",
+      "x": 64,
+      "z": 86,
+      "y": 0,
+      "rotationDegrees": 135
+    },
+    {
+      "prop": "castle_column_broken",
+      "x": 18,
+      "z": 96,
+      "y": 0,
+      "rotationDegrees": 180
+    },
+    {
+      "prop": "rock_4_wide",
+      "x": 62,
+      "z": 96,
+      "y": 0,
+      "rotationDegrees": 225
+    },
+    {
+      "prop": "castle_column_broken",
+      "x": 23,
+      "z": 113,
+      "y": 0,
+      "rotationDegrees": 270
+    },
+    {
+      "prop": "rock_4_wide",
+      "x": 57,
+      "z": 113,
+      "y": 0,
+      "rotationDegrees": 315
     }
   ],
   "packs": [
@@ -765,7 +880,8 @@
           "monster": "unfinished_taker",
           "count": 4
         }
-      ]
+      ],
+      "level": 4
     },
     {
       "x": 45,
@@ -779,7 +895,8 @@
           "monster": "split_thrower",
           "count": 2
         }
-      ]
+      ],
+      "level": 6
     },
     {
       "x": 58,
@@ -789,7 +906,8 @@
           "monster": "unfinished_taker",
           "count": 4
         }
-      ]
+      ],
+      "level": 5
     },
     {
       "x": 60,
@@ -807,7 +925,8 @@
           "monster": "echo_healer",
           "count": 1
         }
-      ]
+      ],
+      "level": 8
     },
     {
       "x": 66,
@@ -821,7 +940,8 @@
           "monster": "unfinished_taker",
           "count": 3
         }
-      ]
+      ],
+      "level": 7
     },
     {
       "x": 38,
@@ -833,6 +953,82 @@
         },
         {
           "monster": "split_thrower",
+          "count": 3
+        }
+      ],
+      "level": 4
+    },
+    {
+      "x": 26,
+      "z": 103,
+      "level": 1,
+      "members": [
+        {
+          "monster": "eldra_carapaca",
+          "count": 3
+        },
+        {
+          "monster": "eldra_broto",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "x": 54,
+      "z": 103,
+      "level": 2,
+      "members": [
+        {
+          "monster": "eldra_lobo",
+          "count": 3
+        },
+        {
+          "monster": "eldra_carapaca",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "x": 24,
+      "z": 84,
+      "level": 2,
+      "members": [
+        {
+          "monster": "eldra_broto",
+          "count": 4
+        },
+        {
+          "monster": "eldra_carapaca",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "x": 56,
+      "z": 80,
+      "level": 3,
+      "members": [
+        {
+          "monster": "eldra_lobo",
+          "count": 3
+        },
+        {
+          "monster": "eldra_broto",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "x": 40,
+      "z": 64,
+      "level": 3,
+      "members": [
+        {
+          "monster": "eldra_carapaca",
+          "count": 3
+        },
+        {
+          "monster": "eldra_broto",
           "count": 3
         }
       ]
@@ -890,14 +1086,14 @@
   "checkpoints": [
     {
       "id": "hall_road",
-      "x": 26,
-      "z": 30,
+      "x": 40,
+      "z": 122,
       "radius": 2.5
     }
   ],
   "waypoint": {
-    "x": 14,
-    "z": 30,
+    "x": 40,
+    "z": 114,
     "radius": 1.8
   },
   "markerSurfaces": {
@@ -958,8 +1154,8 @@
   "ambience": {
     "background": "#9bbdb1",
     "abyss": "#355849",
-    "fogNear": 36,
-    "fogFar": 120,
+    "fogNear": 27,
+    "fogFar": 82,
     "skyColor": "#d8ebff",
     "groundColor": "#557450",
     "skyIntensity": 4.4,
@@ -1083,5 +1279,9 @@
         "not": true
       }
     ]
+  },
+  "packReturn": {
+    "after": 20,
+    "away": 8
   }
 }

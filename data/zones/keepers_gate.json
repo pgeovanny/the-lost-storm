@@ -2,8 +2,8 @@
   "id": "keepers_gate",
   "name": "Santuário do Guardião de Varda",
   "kind": "wild",
-  "level": 1,
-  "levelUpTo": 20,
+  "level": 10,
+  "levelUpTo": 10,
   "ranks": false,
   "cellSize": 4,
   "floorHeight": 0,
@@ -21,12 +21,12 @@
     "            "
   ],
   "floors": {
-    "s": "black_ledge",
-    "r": "black_rock",
-    "p": "ruined_road"
+    "s": "forest",
+    "r": "meadow",
+    "p": "trail"
   },
   "outside": {
-    "surface": "crag_ground",
+    "surface": "forest",
     "reach": 6,
     "barrier": {
       "nearSides": [
@@ -236,7 +236,8 @@
           "monster": "timekeeper_gatekeeper",
           "not": true
         }
-      ]
+      ],
+      "level": 10
     }
   ],
   "surge": null,
