@@ -1,3 +1,4 @@
+import { labRequested, labContent } from './eldra/lab.ts';
 import { element } from './dom-element.ts';
 import { loadContent } from '../sim/content/content.ts';
 import type { Content } from '../sim/content/types.ts';
@@ -45,8 +46,10 @@ export interface GameServices {
 
 export function startGameServices(deps: GameServicesDeps): GameServices {
   const { title, serverUrl, watching } = deps;
-  const content: Content = loadContent();
-  const backend: SwitchableBackend = watching ? createSwitchableBackend((): Backend => createMemoryBackend(content)) : createBrowserBackend(content, serverUrl);
+  const rawContent: Content = loadContent();
+  const lab = labRequested();
+  const content: Content = lab ? labContent(rawContent) : rawContent;
+  const backend: SwitchableBackend = watching || lab ? createSwitchableBackend((): Backend => createMemoryBackend(content)) : createBrowserBackend(content, serverUrl);
   const account: AccountService | null = createBrowserAccount(content, serverUrl);
   const showSync: (state: BackendState) => void = createTitleSync(element('title-sync', HTMLParagraphElement), createBrowserTimers());
   const loadingSave: Promise<SaveData | null> = backend.load();

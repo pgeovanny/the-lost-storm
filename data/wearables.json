@@ -1482,7 +1482,11 @@
     "fits": {
       "coat": "gale_charm_coat"
     },
-    "surfaces": { "cord": "mask_strap_leather", "silver": "charm_silver", "pewter": "charm_pewter" },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "silver": "charm_silver",
+      "pewter": "charm_pewter"
+    },
     "tint": "#ffffff",
     "hides": []
   },
@@ -1493,7 +1497,11 @@
       "Gale_Charm_Coat"
     ],
     "region": "neck",
-    "surfaces": { "cord": "mask_strap_leather", "silver": "charm_silver", "pewter": "charm_pewter" },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "silver": "charm_silver",
+      "pewter": "charm_pewter"
+    },
     "tint": "#ffffff",
     "hides": []
   },
@@ -1507,7 +1515,11 @@
     "fits": {
       "coat": "ember_charm_coat"
     },
-    "surfaces": { "cord": "mask_strap_leather", "bronze": "burnished_headgear_bronze", "ember": "charm_carnelian" },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "bronze": "burnished_headgear_bronze",
+      "ember": "charm_carnelian"
+    },
     "tint": "#ffffff",
     "hides": []
   },
@@ -1518,7 +1530,11 @@
       "Ember_Charm_Coat"
     ],
     "region": "neck",
-    "surfaces": { "cord": "mask_strap_leather", "bronze": "burnished_headgear_bronze", "ember": "charm_carnelian" },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "bronze": "burnished_headgear_bronze",
+      "ember": "charm_carnelian"
+    },
     "tint": "#ffffff",
     "hides": []
   },
@@ -1555,7 +1571,11 @@
     "fits": {
       "coat": "tidestone_charm_coat"
     },
-    "surfaces": { "cord": "mask_strap_leather", "bronze": "charm_pewter", "tidestone": "charm_tideglass" },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "bronze": "charm_pewter",
+      "tidestone": "charm_tideglass"
+    },
     "tint": "#ffffff",
     "hides": []
   },
@@ -1566,7 +1586,11 @@
       "Tidestone_Charm_Coat"
     ],
     "region": "neck",
-    "surfaces": { "cord": "mask_strap_leather", "bronze": "charm_pewter", "tidestone": "charm_tideglass" },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "bronze": "charm_pewter",
+      "tidestone": "charm_tideglass"
+    },
     "tint": "#ffffff",
     "hides": []
   },
@@ -1672,5 +1696,334 @@
     "region": "neck",
     "tint": "#ffffff",
     "hides": []
+  },
+  {
+    "id": "eldra_lab_varda_field_iron_helm",
+    "model": "models/wear/{frame}/headgear.glb",
+    "pieces": [
+      "Iron_Helm"
+    ],
+    "region": "head",
+    "covers": [
+      "hair"
+    ],
+    "surfaces": {
+      "plate": "blackened_helm_iron",
+      "trim": "burnished_headgear_bronze",
+      "lining": "dark_leather"
+    },
+    "tint": "#c1c7cf",
+    "hides": [],
+    "pieceTints": {
+      "Iron_Helm": "#c1c7cf"
+    }
+  },
+  {
+    "id": "eldra_lab_varda_stormwarden_plate",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Body",
+      "Ranger_Belt_1",
+      "Ranger_Belt_2",
+      "Ranger_Arms"
+    ],
+    "region": "chest",
+    "fit": "coat",
+    "tint": "#c1c7cf",
+    "pieceTints": {
+      "Ranger_Body": "#547caa",
+      "Ranger_Belt_1": "#c1c7cf",
+      "Ranger_Belt_2": "#c1c7cf",
+      "Ranger_Arms": "#547caa"
+    },
+    "hides": []
+  },
+  {
+    "id": "eldra_lab_varda_iron_vambraces",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Bracers"
+    ],
+    "region": "hands",
+    "iconWith": [
+      "Ranger_Arms"
+    ],
+    "tint": "#c1c7cf",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "helm_steel"
+    },
+    "pieceTints": {
+      "Ranger_Bracers": "#c1c7cf"
+    }
+  },
+  {
+    "id": "eldra_lab_varda_iron_greaves",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Legs"
+    ],
+    "region": "legs",
+    "tint": "#c1c7cf",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "mask_iron"
+    },
+    "pieceTints": {
+      "Ranger_Legs": "#547caa"
+    }
+  },
+  {
+    "id": "eldra_lab_varda_iron_sabatons",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Feet"
+    ],
+    "region": "feet",
+    "tint": "#c1c7cf",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "helm_steel"
+    },
+    "pieceTints": {
+      "Ranger_Feet": "#547caa"
+    }
+  },
+  {
+    "id": "eldra_lab_varda_gale_charm",
+    "model": "models/wear/{frame}/charms.glb",
+    "pieces": [
+      "Gale_Charm"
+    ],
+    "region": "neck",
+    "fits": {
+      "coat": "gale_charm_coat"
+    },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "silver": "charm_silver",
+      "pewter": "charm_pewter"
+    },
+    "tint": "#c1c7cf",
+    "hides": [],
+    "pieceTints": {
+      "Gale_Charm": "#c1c7cf"
+    }
+  },
+  {
+    "id": "eldra_lab_surn_field_iron_helm",
+    "model": "models/wear/{frame}/headgear.glb",
+    "pieces": [
+      "Iron_Helm"
+    ],
+    "region": "head",
+    "covers": [
+      "hair"
+    ],
+    "surfaces": {
+      "plate": "blackened_helm_iron",
+      "trim": "burnished_headgear_bronze",
+      "lining": "dark_leather"
+    },
+    "tint": "#aab7b6",
+    "hides": [],
+    "pieceTints": {
+      "Iron_Helm": "#aab7b6"
+    }
+  },
+  {
+    "id": "eldra_lab_surn_stormwarden_plate",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Body",
+      "Ranger_Belt_1",
+      "Ranger_Belt_2",
+      "Ranger_Arms"
+    ],
+    "region": "chest",
+    "fit": "coat",
+    "tint": "#aab7b6",
+    "pieceTints": {
+      "Ranger_Body": "#3e827f",
+      "Ranger_Belt_1": "#aab7b6",
+      "Ranger_Belt_2": "#aab7b6",
+      "Ranger_Arms": "#3e827f"
+    },
+    "hides": []
+  },
+  {
+    "id": "eldra_lab_surn_warden_field_gloves",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Warden_Bracers"
+    ],
+    "region": "hands",
+    "iconWith": [
+      "Ranger_Arms"
+    ],
+    "tint": "#aab7b6",
+    "hides": [],
+    "pieceTints": {
+      "Warden_Bracers": "#aab7b6"
+    }
+  },
+  {
+    "id": "eldra_lab_surn_warden_field_breeches",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Warden_Legs"
+    ],
+    "region": "legs",
+    "tint": "#aab7b6",
+    "hides": [],
+    "pieceTints": {
+      "Warden_Legs": "#3e827f"
+    }
+  },
+  {
+    "id": "eldra_lab_surn_warden_field_boots",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Warden_Feet"
+    ],
+    "region": "feet",
+    "tint": "#aab7b6",
+    "hides": [],
+    "pieceTints": {
+      "Warden_Feet": "#3e827f"
+    }
+  },
+  {
+    "id": "eldra_lab_surn_ember_charm",
+    "model": "models/wear/{frame}/charms.glb",
+    "pieces": [
+      "Ember_Charm"
+    ],
+    "region": "neck",
+    "fits": {
+      "coat": "ember_charm_coat"
+    },
+    "surfaces": {
+      "cord": "mask_strap_leather",
+      "bronze": "burnished_headgear_bronze",
+      "ember": "charm_carnelian"
+    },
+    "tint": "#aab7b6",
+    "hides": [],
+    "pieceTints": {
+      "Ember_Charm": "#aab7b6"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_field_iron_helm",
+    "model": "models/wear/{frame}/headgear.glb",
+    "pieces": [
+      "Iron_Helm"
+    ],
+    "region": "head",
+    "covers": [
+      "hair"
+    ],
+    "surfaces": {
+      "plate": "blackened_helm_iron",
+      "trim": "burnished_headgear_bronze",
+      "lining": "dark_leather"
+    },
+    "tint": "#aaa4a4",
+    "hides": [],
+    "pieceTints": {
+      "Iron_Helm": "#aaa4a4"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_blackened_plate",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Body",
+      "Ranger_Belt_1",
+      "Ranger_Belt_2",
+      "Ranger_Arms",
+      "Ranger_Pauldron"
+    ],
+    "region": "chest",
+    "tint": "#aaa4a4",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "mask_iron"
+    },
+    "pieceTints": {
+      "Ranger_Body": "#8f4142",
+      "Ranger_Belt_1": "#aaa4a4",
+      "Ranger_Belt_2": "#aaa4a4",
+      "Ranger_Arms": "#8f4142",
+      "Ranger_Pauldron": "#aaa4a4"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_iron_vambraces",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Bracers"
+    ],
+    "region": "hands",
+    "iconWith": [
+      "Ranger_Arms"
+    ],
+    "tint": "#aaa4a4",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "helm_steel"
+    },
+    "pieceTints": {
+      "Ranger_Bracers": "#aaa4a4"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_iron_greaves",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Legs"
+    ],
+    "region": "legs",
+    "tint": "#aaa4a4",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "mask_iron"
+    },
+    "pieceTints": {
+      "Ranger_Legs": "#8f4142"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_iron_sabatons",
+    "model": "models/wear/{frame}/ranger.glb",
+    "pieces": [
+      "Ranger_Feet"
+    ],
+    "region": "feet",
+    "tint": "#aaa4a4",
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "helm_steel"
+    },
+    "pieceTints": {
+      "Ranger_Feet": "#8f4142"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_storm_idol",
+    "model": "models/wear/{frame}/charms.glb",
+    "pieces": [
+      "Storm_Idol"
+    ],
+    "region": "neck",
+    "fits": {
+      "coat": "storm_idol_coat"
+    },
+    "tint": "#aaa4a4",
+    "hides": [],
+    "pieceTints": {
+      "Storm_Idol": "#aaa4a4"
+    }
   }
 ]

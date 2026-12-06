@@ -11,6 +11,7 @@ for (const name of ['LICENSE', 'ASSETS.md', 'licenses']) {
 const version = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 writeFileSync(join(root, 'version.txt'), version + '\n');
 writeFileSync(join(root, 'index.html'), '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/play/"><title>ELDRA — Teste</title><a href="/play/">Entrar no jogo</a></html>');
+writeFileSync(join(root, 'lab.html'), '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/play/?lab=1"><title>ELDRA — Central de Treinamento</title><a href="/play/?lab=1">Abrir treinamento</a></html>');
 let count = 0;
 function check(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {

@@ -41,6 +41,7 @@ import type { HeroDef, LineDef, ZoneAmbience as ZoneLight } from '../sim/content
 import type { SaveData } from '../sim/save.ts';
 import { toSave } from '../sim/save.ts';
 import { createWorld } from '../sim/world/create.ts';
+import { labRequested, prepareLab, mountLab } from './eldra/lab.ts';
 import { createEldraHunt } from './eldra/hunt.ts';
 import { insideAwakeMoment } from '../sim/world/moments.ts';
 import { prepareZonesWork } from '../sim/world/zones.ts';
@@ -223,11 +224,12 @@ async function start(): Promise<void> {
   const keptHero: string | null = save === null ? readHero(createBrowserStore(), content) : null;
   const watching: Watching | null = watchAsked === null ? null : await fetchWatching(content, watchAsked);
   const world: World = watching !== null ? watchedWorld(watching) : createWorld(content, { now: Date.now(), seed: Date.now() >>> 0, save, opening: false, stash: backend.stash(), gold: backend.gold(), hero: keptHero ?? 'man' });
+  if (labRequested() && watching === null) prepareLab(world);
   if (watching === null) void loadShadeBrain(world, fetchShadeAsset, warnInConsole);
   const needsFor = (gear: WornBases, hero: string | null, appearance?: HeroAppearance): CharacterNeeds => zoneCharacterNeeds(content, world.zone, gear, hero, world.porterUntil > world.now ? content.trade.porter.npc : null, appearance);
   const tracker: Tracker = startTracking({ serverUrl, build: import.meta.env.VITE_BUILD_ID, world, touch: mobile.touch });
   overlayManager.subscribe((state: OverlayState): void => tracker.overlays(visibleOverlays(state)));
-  let entered: boolean = save !== null;
+  let entered: boolean = save !== null || labRequested();
   const loadGate: TurnGate = turnGate(browserPacer());
   const { pick, creator, look, reset: resetCreator }: HeroSelection = createHeroSelection({
     content,
@@ -266,6 +268,7 @@ async function start(): Promise<void> {
   };
   const send: (command: Command) => void = sendAfterBreaks(portal, sendNow);
   const hunt = createEldraHunt(world, send);
+  if (labRequested()) mountLab(world);
   const particles: ParticleSystem = createParticles(stage.scene);
   const weather: Sky = createSky(stage.scene);
   const rain: Rainfall = createRainfall(stage, mobile.quality, gameSettings);
