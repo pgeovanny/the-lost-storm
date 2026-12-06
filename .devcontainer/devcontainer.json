@@ -1,0 +1,14 @@
+{
+  "name": "ELDRA Voxel",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [
+    5193
+  ],
+  "portsAttributes": {
+    "5193": {
+      "label": "ELDRA — Teste ao vivo",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm ci --no-audit --no-fund"
+}
