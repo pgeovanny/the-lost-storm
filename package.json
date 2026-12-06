@@ -14,7 +14,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.json && vite build",
+    "build": "tsc -p tsconfig.json && vite build && node tools/eldra-publish.mjs",
     "build:portal": "tsc -p tsconfig.json && vite build --mode portal && node tools/pack-portal.ts",
     "build:gamepix": "tsc -p tsconfig.json && vite build --mode gamepix && node tools/pack-portal.ts gamepix",
     "build:yandex": "tsc -p tsconfig.json && vite build --mode yandex && node tools/pack-portal.ts yandex",

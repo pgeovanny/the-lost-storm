@@ -97,10 +97,6 @@
     {
       "skill": "dodge_roll",
       "level": 1
-    },
-    {
-      "skill": "thunderclap",
-      "level": 1
     }
   ],
   "skillBar": [
@@ -112,7 +108,7 @@
       "label": "ATQ"
     },
     {
-      "skill": "thunderclap",
+      "skill": null,
       "bindings": [
         "KeyQ"
       ],
