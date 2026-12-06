@@ -1725,18 +1725,34 @@
       "Ranger_Body",
       "Ranger_Belt_1",
       "Ranger_Belt_2",
-      "Ranger_Arms"
+      "Ranger_Arms",
+      "Ranger_Pauldron"
     ],
     "region": "chest",
     "fit": "coat",
-    "tint": "#c1c7cf",
+    "tint": "#ffffff",
     "pieceTints": {
-      "Ranger_Body": "#547caa",
-      "Ranger_Belt_1": "#c1c7cf",
-      "Ranger_Belt_2": "#c1c7cf",
-      "Ranger_Arms": "#547caa"
+      "Ranger_Body": "#ffffff",
+      "Ranger_Belt_1": "#f0c376",
+      "Ranger_Belt_2": "#f0c376",
+      "Ranger_Arms": "#255a9a",
+      "Ranger_Pauldron": "#f0c376"
     },
-    "hides": []
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "eldra_lab_varda_plate"
+    },
+    "accent": {
+      "material": "MI_Ranger",
+      "color": "#65bcff",
+      "strength": 0.85,
+      "mark": {
+        "u": 0.5,
+        "v": 0.5,
+        "halfWidth": 0.1,
+        "halfHeight": 0.12
+      }
+    }
   },
   {
     "id": "eldra_lab_varda_iron_vambraces",
@@ -1748,13 +1764,13 @@
     "iconWith": [
       "Ranger_Arms"
     ],
-    "tint": "#c1c7cf",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "helm_steel"
+      "MI_Ranger": "eldra_lab_varda_plate"
     },
     "pieceTints": {
-      "Ranger_Bracers": "#c1c7cf"
+      "Ranger_Bracers": "#f0c376"
     }
   },
   {
@@ -1764,13 +1780,13 @@
       "Ranger_Legs"
     ],
     "region": "legs",
-    "tint": "#c1c7cf",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "mask_iron"
+      "MI_Ranger": "eldra_lab_varda_plate"
     },
     "pieceTints": {
-      "Ranger_Legs": "#547caa"
+      "Ranger_Legs": "#ffffff"
     }
   },
   {
@@ -1780,13 +1796,13 @@
       "Ranger_Feet"
     ],
     "region": "feet",
-    "tint": "#c1c7cf",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "helm_steel"
+      "MI_Ranger": "eldra_lab_varda_plate"
     },
     "pieceTints": {
-      "Ranger_Feet": "#547caa"
+      "Ranger_Feet": "#ffffff"
     }
   },
   {
@@ -1838,18 +1854,34 @@
       "Ranger_Body",
       "Ranger_Belt_1",
       "Ranger_Belt_2",
-      "Ranger_Arms"
+      "Ranger_Arms",
+      "Ranger_Pauldron"
     ],
     "region": "chest",
     "fit": "coat",
-    "tint": "#aab7b6",
+    "tint": "#ffffff",
     "pieceTints": {
-      "Ranger_Body": "#3e827f",
-      "Ranger_Belt_1": "#aab7b6",
-      "Ranger_Belt_2": "#aab7b6",
-      "Ranger_Arms": "#3e827f"
+      "Ranger_Body": "#ffffff",
+      "Ranger_Belt_1": "#d4e8bc",
+      "Ranger_Belt_2": "#d4e8bc",
+      "Ranger_Arms": "#237873",
+      "Ranger_Pauldron": "#d4e8bc"
     },
-    "hides": []
+    "hides": [],
+    "surfaces": {
+      "MI_Ranger": "eldra_lab_surn_plate"
+    },
+    "accent": {
+      "material": "MI_Ranger",
+      "color": "#56f5cb",
+      "strength": 0.85,
+      "mark": {
+        "u": 0.5,
+        "v": 0.5,
+        "halfWidth": 0.1,
+        "halfHeight": 0.12
+      }
+    }
   },
   {
     "id": "eldra_lab_surn_warden_field_gloves",
@@ -1861,10 +1893,13 @@
     "iconWith": [
       "Ranger_Arms"
     ],
-    "tint": "#aab7b6",
+    "tint": "#ffffff",
     "hides": [],
     "pieceTints": {
-      "Warden_Bracers": "#aab7b6"
+      "Warden_Bracers": "#d4e8bc"
+    },
+    "surfaces": {
+      "MI_Ranger": "eldra_lab_surn_plate"
     }
   },
   {
@@ -1874,10 +1909,13 @@
       "Warden_Legs"
     ],
     "region": "legs",
-    "tint": "#aab7b6",
+    "tint": "#ffffff",
     "hides": [],
     "pieceTints": {
-      "Warden_Legs": "#3e827f"
+      "Warden_Legs": "#ffffff"
+    },
+    "surfaces": {
+      "MI_Ranger": "eldra_lab_surn_plate"
     }
   },
   {
@@ -1887,10 +1925,13 @@
       "Warden_Feet"
     ],
     "region": "feet",
-    "tint": "#aab7b6",
+    "tint": "#ffffff",
     "hides": [],
     "pieceTints": {
-      "Warden_Feet": "#3e827f"
+      "Warden_Feet": "#ffffff"
+    },
+    "surfaces": {
+      "MI_Ranger": "eldra_lab_surn_plate"
     }
   },
   {
@@ -1946,17 +1987,28 @@
       "Ranger_Pauldron"
     ],
     "region": "chest",
-    "tint": "#aaa4a4",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "mask_iron"
+      "MI_Ranger": "eldra_lab_veyra_plate"
     },
     "pieceTints": {
-      "Ranger_Body": "#8f4142",
-      "Ranger_Belt_1": "#aaa4a4",
-      "Ranger_Belt_2": "#aaa4a4",
-      "Ranger_Arms": "#8f4142",
-      "Ranger_Pauldron": "#aaa4a4"
+      "Ranger_Body": "#ffffff",
+      "Ranger_Belt_1": "#f5b35e",
+      "Ranger_Belt_2": "#f5b35e",
+      "Ranger_Arms": "#7c2537",
+      "Ranger_Pauldron": "#f5b35e"
+    },
+    "accent": {
+      "material": "MI_Ranger",
+      "color": "#ff6c39",
+      "strength": 0.85,
+      "mark": {
+        "u": 0.5,
+        "v": 0.5,
+        "halfWidth": 0.1,
+        "halfHeight": 0.12
+      }
     }
   },
   {
@@ -1969,13 +2021,13 @@
     "iconWith": [
       "Ranger_Arms"
     ],
-    "tint": "#aaa4a4",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "helm_steel"
+      "MI_Ranger": "eldra_lab_veyra_plate"
     },
     "pieceTints": {
-      "Ranger_Bracers": "#aaa4a4"
+      "Ranger_Bracers": "#f5b35e"
     }
   },
   {
@@ -1985,13 +2037,13 @@
       "Ranger_Legs"
     ],
     "region": "legs",
-    "tint": "#aaa4a4",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "mask_iron"
+      "MI_Ranger": "eldra_lab_veyra_plate"
     },
     "pieceTints": {
-      "Ranger_Legs": "#8f4142"
+      "Ranger_Legs": "#ffffff"
     }
   },
   {
@@ -2001,13 +2053,13 @@
       "Ranger_Feet"
     ],
     "region": "feet",
-    "tint": "#aaa4a4",
+    "tint": "#ffffff",
     "hides": [],
     "surfaces": {
-      "MI_Ranger": "helm_steel"
+      "MI_Ranger": "eldra_lab_veyra_plate"
     },
     "pieceTints": {
-      "Ranger_Feet": "#8f4142"
+      "Ranger_Feet": "#ffffff"
     }
   },
   {
@@ -2024,6 +2076,62 @@
     "hides": [],
     "pieceTints": {
       "Storm_Idol": "#aaa4a4"
+    }
+  },
+  {
+    "id": "eldra_lab_varda_helm_v2",
+    "model": "models/wear/{frame}/helms/ornamented_great_helm.glb",
+    "pieces": [
+      "Ornamented_Great_Helm"
+    ],
+    "region": "head",
+    "covers": [
+      "hair",
+      "beard"
+    ],
+    "surfaces": {
+      "01___Default": "eldra_lab_varda_plate",
+      "06___Default": "eldra_lab_varda_plate"
+    },
+    "tint": "#ffffff",
+    "hides": [],
+    "pieceTints": {
+      "Ornamented_Great_Helm": "#a9c9ec"
+    }
+  },
+  {
+    "id": "eldra_lab_surn_helm_v2",
+    "model": "models/wear/{frame}/headgear.glb",
+    "pieces": [
+      "Circlet"
+    ],
+    "region": "head",
+    "covers": [],
+    "surfaces": {
+      "trim": "eldra_lab_surn_trim"
+    },
+    "tint": "#ffffff",
+    "hides": [],
+    "pieceTints": {
+      "Circlet": "#a0d6c6"
+    }
+  },
+  {
+    "id": "eldra_lab_veyra_helm_v2",
+    "model": "models/wear/{frame}/helms/horned_helm.glb",
+    "pieces": [
+      "Horned_Helm"
+    ],
+    "region": "head",
+    "covers": [
+      "hair",
+      "beard"
+    ],
+    "surfaces": {},
+    "tint": "#ffffff",
+    "hides": [],
+    "pieceTints": {
+      "Horned_Helm": "#9a626e"
     }
   }
 ]

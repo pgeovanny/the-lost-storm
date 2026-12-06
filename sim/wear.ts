@@ -111,7 +111,9 @@ export interface CharacterNeeds {
 export function heldGear(content: Content, equipped: WornBases | null): string[] {
   const weapon = equipped?.weapon ?? null;
   const held: string | null = weapon === null ? content.player.unarmedVisual : (content.itemBases.get(weapon.base)?.visual ?? content.player.unarmedVisual);
-  return held === null ? [...content.player.gear] : [...content.player.gear, held];
+  const shield = held?.match(/^eldra_lab_(varda|surn|veyra)_blade$/)?.[1];
+  const offhand = shield === undefined ? null : `eldra_lab_${shield}_shield`;
+  return held === null ? [...content.player.gear] : [...content.player.gear, held, ...(offhand !== null && content.attachments.has(offhand) ? [offhand] : [])];
 }
 
 export function zoneCharacterNeeds(content: Content, zone: ZoneDef, equipped: WornBases | null, hero: string | null = null, follower: string | null = null, appearance?: HeroAppearance): CharacterNeeds {

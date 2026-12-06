@@ -1,0 +1,2 @@
+# 0.4.2 — Visual Vanguarda
+Três famílias com malhas de elmos distintas, ombreiras nativas, materiais metálicos próprios, espadas nativas com acabamento e escala alterados, escudo cosmético nativo vinculado à espada de teste. Não é slot de escudo independente nem concede defesa. Laboratório inicia sem inimigos, com câmera próxima e botão de combate. Sem novas malhas GLB; reutilização deliberada dos modelos existentes. Build e inspeção no navegador pendentes.

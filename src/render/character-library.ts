@@ -310,7 +310,24 @@ export function dressAttachment(source: Object3D, dresser: Dresser, surfaces: Re
 async function loadAttachment(loader: GLTFLoader, dresser: Dresser, def: AttachmentDef, gate: TurnGate = OPEN_GATE, lane: FetchLane = 'foreground'): Promise<LoadedAttachment> {
   const model: GLTF = await loadKeptModel(loader, def.model, gate, undefined, lane);
   await gate.turn();
-  return { def, template: dressAttachment(model.scene, dresser, def.surfaces) };
+  const template = dressAttachment(model.scene, dresser, def.surfaces);
+  const kit = def.id.match(/^eldra_lab_(varda|surn|veyra)_(blade|shield)$/);
+  if (kit !== null) {
+    const colour = kit[1] === 'varda' ? '#91c7ff' : kit[1] === 'surn' ? '#71e9d0' : '#ff8871';
+    if (kit[2] === 'blade') {
+      template.scale.multiplyScalar(1.18);
+      template.traverse((object: Object3D): void => {
+        if (!(object instanceof Mesh) || !(object.material instanceof MeshStandardMaterial)) return;
+        const next = object.material.clone();
+        next.color.set(colour);
+        next.metalness = 0.78; next.roughness = 0.31;
+        next.metalnessMap = null; next.roughnessMap = null;
+        next.emissive.set(colour); next.emissiveIntensity = 0.22;
+        object.material = next;
+      });
+    } else template.scale.multiplyScalar(0.78);
+  }
+  return { def, template };
 }
 
 function usedRigs(content: Content): Set<string> {

@@ -6047,7 +6047,7 @@
       "icon": "sword",
       "dropWeight": 0,
       "minLevel": 1,
-      "visual": "shortsword_bronze",
+      "visual": "eldra_lab_varda_blade",
       "wear": [],
       "implicit": [
         {
@@ -6084,7 +6084,7 @@
       "minLevel": 1,
       "visual": null,
       "wear": [
-        "eldra_lab_varda_field_iron_helm"
+        "eldra_lab_varda_helm_v2"
       ],
       "implicit": [
         {
@@ -6298,7 +6298,7 @@
       "icon": "sword",
       "dropWeight": 0,
       "minLevel": 1,
-      "visual": "warden_broadsword",
+      "visual": "eldra_lab_surn_blade",
       "wear": [],
       "implicit": [
         {
@@ -6340,7 +6340,7 @@
       "minLevel": 1,
       "visual": null,
       "wear": [
-        "eldra_lab_surn_field_iron_helm"
+        "eldra_lab_surn_helm_v2"
       ],
       "implicit": [
         {
@@ -6544,7 +6544,7 @@
       "icon": "sword",
       "dropWeight": 0,
       "minLevel": 1,
-      "visual": "stormglass_longsword",
+      "visual": "eldra_lab_veyra_blade",
       "wear": [],
       "implicit": [
         {
@@ -6591,7 +6591,7 @@
       "minLevel": 1,
       "visual": null,
       "wear": [
-        "eldra_lab_veyra_field_iron_helm"
+        "eldra_lab_veyra_helm_v2"
       ],
       "implicit": [
         {

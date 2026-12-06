@@ -52,7 +52,8 @@ export function labContent(content: Content): Content {
   const base = content.zones.get('proving_ground');
   const forest = content.zones.get('hall_of_time');
   if (base === undefined || forest === undefined) return content;
-  const lab: ZoneDef = { ...base, name: 'Central de Treinamento • Vanguarda', level: 35, levelUpTo: 45, duel: null, exits: [], scatter: [], props: base.props.filter(p => p.x < 0 || p.z < 0 || p.x > 36 || p.z > 36), packs: forest.packs.slice(0,3).map((p,i) => ({...p, x: [23,25,16][i] ?? 22, z: [12,24,27][i] ?? 20, level: 38, when: [], members: p.members.slice(0,1).map(m => ({...m,count:3}))})), packReturn: {after: 8, away: 5} };
+  const combat = new URLSearchParams(window.location.search).get('combat') === '1';
+  const lab: ZoneDef = { ...base, ambience: {...forest.ambience, background:'#a8c3d9', skyColor:'#e0edff', keyColor:'#fff4d7', skyIntensity:5, keyIntensity:4}, floors: {...forest.floors}, outside: {...base.outside, surface:'forest'}, playerStart:{x:18,z:18}, name: 'Central de Treinamento • Vanguarda', level: 35, levelUpTo: 45, duel: null, exits: [], scatter: [], props: base.props.filter(p => p.x < 0 || p.z < 0 || p.x > 36 || p.z > 36), packs: !combat ? [] : forest.packs.slice(0,3).map((p,i) => ({...p, x: [23,25,16][i] ?? 22, z: [12,24,27][i] ?? 20, level: 38, when: [], members: p.members.slice(0,1).map(m => ({...m,count:3}))})), packReturn: {after: 8, away: 5} };
   const zones = new Map(content.zones); zones.set(lab.id,lab);
   return {...content, zones, world: {...content.world, start: lab.id}};
 }
@@ -83,6 +84,7 @@ export function mountLab(world: World): void {
   select.onchange=()=>{const url=new URL(window.location.href);url.searchParams.set('kit',select.value);window.location.href=url.toString()};panel.append(select);
   const button=(label:string,fn:()=>void):void=>{const b=document.createElement('button');b.textContent=label;b.style.cssText='display:block;width:100%;padding:6px;margin:5px 0;background:#253c50;color:#eee;border:1px solid #746549;border-radius:4px';b.onclick=fn;panel.append(b)};
   button('Restaurar vida / Ímpeto / recargas',()=>{refillHero(world);for(const key of Object.keys(world.player.cooldowns))delete world.player.cooldowns[key]});
+  button(new URLSearchParams(window.location.search).get('combat') === '1' ? 'Inspecionar equipamentos (sem inimigos)' : 'Iniciar combate (9 inimigos)',()=>{const url=new URL(window.location.href);if(url.searchParams.get('combat')==='1')url.searchParams.delete('combat');else url.searchParams.set('combat','1');window.location.href=url.toString()});
   button('Reiniciar treinamento',()=>window.location.reload());
   button('Voltar à aventura',()=>{const url=new URL(window.location.href);url.pathname='/adventure/';url.search='';url.hash='';window.location.href=url.toString()});
   const hint=document.createElement('small');hint.textContent='O: equipamentos • P: atributos • Q/R/F/Z/X/V/T/G: técnicas • Espaço: esquiva';hint.style.cssText='display:block;margin-top:8px;color:#b9c6d3;line-height:1.6';panel.append(hint);
