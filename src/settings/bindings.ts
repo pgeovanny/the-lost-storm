@@ -10,7 +10,7 @@ export type ActionId = FixedAction | SkillAction | MoveAction;
 
 export const MOVEMENTS = ['click', 'keys'] as const;
 export type Movement = (typeof MOVEMENTS)[number];
-export const DEFAULT_MOVEMENT: Movement = 'click';
+export const DEFAULT_MOVEMENT: Movement = 'keys';
 
 export type ActionGroup = 'Movement' | 'Combat' | 'Flasks' | 'Panels' | 'System';
 export const ACTION_GROUPS: readonly ActionGroup[] = ['Movement', 'Combat', 'Flasks', 'Panels', 'System'];
@@ -49,7 +49,7 @@ export const BINDING = {
   maxLength: 24,
 } as const;
 
-export const PRIMARY_LABELS: Readonly<Record<Movement, string>> = { click: 'Move / attack', keys: 'Attack' };
+export const PRIMARY_LABELS: Readonly<Record<Movement, string>> = { click: 'Mover / atacar', keys: 'Ataque' };
 
 interface MoveDef {
   readonly id: MoveAction;
@@ -58,10 +58,10 @@ interface MoveDef {
 }
 
 const MOVE_DEFS: readonly MoveDef[] = [
-  { id: 'moveUp', label: 'Move up', code: 'KeyW' },
-  { id: 'moveLeft', label: 'Move left', code: 'KeyA' },
-  { id: 'moveDown', label: 'Move down', code: 'KeyS' },
-  { id: 'moveRight', label: 'Move right', code: 'KeyD' },
+  { id: 'moveUp', label: 'Mover acima', code: 'KeyW' },
+  { id: 'moveLeft', label: 'Mover à esquerda', code: 'KeyA' },
+  { id: 'moveDown', label: 'Mover abaixo', code: 'KeyS' },
+  { id: 'moveRight', label: 'Mover à direita', code: 'KeyD' },
 ];
 
 const MOVE_CODES: ReadonlySet<string> = new Set<string>(MOVE_DEFS.map((def: MoveDef): string => def.code));
@@ -69,20 +69,20 @@ const MOVE_CODES: ReadonlySet<string> = new Set<string>(MOVE_DEFS.map((def: Move
 const RESERVED: ReadonlySet<string> = new Set<string>([BINDING.leftMouse, 'ShiftLeft', 'ShiftRight', 'Enter', 'NumpadEnter']);
 
 const FIXED_DEFS: readonly (Omit<ActionDef, 'locked'> & { readonly group: ActionGroup })[] = [
-  { id: 'flask1', label: 'Flask 1', group: 'Flasks', defaults: ['Digit1'] },
-  { id: 'flask2', label: 'Flask 2', group: 'Flasks', defaults: ['Digit2'] },
-  { id: 'flask3', label: 'Flask 3', group: 'Flasks', defaults: ['Digit3'] },
+  { id: 'flask1', label: 'Poção de vida', group: 'Flasks', defaults: ['Digit1'] },
+  { id: 'flask2', label: 'Poção de mana', group: 'Flasks', defaults: ['Digit3'] },
+  { id: 'flask3', label: 'Flask 3', group: 'Flasks', defaults: ['Digit2'] },
   { id: 'flask4', label: 'Flask 4', group: 'Flasks', defaults: ['Digit4'] },
   { id: 'flask5', label: 'Flask 5', group: 'Flasks', defaults: ['Digit5'] },
-  { id: 'inventory', label: 'Inventory', group: 'Panels', defaults: ['KeyI'] },
-  { id: 'character', label: 'Character', group: 'Panels', defaults: ['KeyC'] },
-  { id: 'tree', label: 'Skill Tree', group: 'Panels', defaults: ['KeyT'] },
-  { id: 'map', label: 'World map', group: 'Panels', defaults: ['KeyM'] },
-  { id: 'minimap', label: 'Minimap', group: 'Panels', defaults: ['Tab'] },
+  { id: 'inventory', label: 'Mochila', group: 'Panels', defaults: ['KeyO', 'KeyI'] },
+  { id: 'character', label: 'Atributos', group: 'Panels', defaults: ['KeyP'] },
+  { id: 'tree', label: 'Maestria', group: 'Panels', defaults: ['KeyH'] },
+  { id: 'map', label: 'Mapa do mundo', group: 'Panels', defaults: ['KeyM'] },
+  { id: 'minimap', label: 'Minimapa', group: 'Panels', defaults: ['Tab'] },
   { id: 'ladder', label: 'Ladder', group: 'Panels', defaults: ['KeyL'] },
   { id: 'pause', label: 'Menu', group: 'System', defaults: [BINDING.escape, ...HOST.menuKeys] },
-  { id: 'frameRate', label: 'Frame rate', group: 'System', defaults: ['F3'] },
-  { id: 'names', label: 'Show item names', group: 'System', defaults: ['AltLeft', 'AltRight'] },
+  { id: 'frameRate', label: 'FPS', group: 'System', defaults: ['F3'] },
+  { id: 'names', label: 'Mostrar nomes dos itens', group: 'System', defaults: ['AltLeft', 'AltRight'] },
 ];
 
 export function isSkillAction(action: ActionId): boolean {
@@ -235,5 +235,5 @@ export function rebind(table: readonly ActionDef[], overrides: Overrides, action
 }
 
 export function slotName(slot: number): string {
-  return slot === 0 ? 'Move / attack' : `Skill slot ${slot}`;
+  return slot === 0 ? 'Mover / atacar' : `Skill slot ${slot}`;
 }

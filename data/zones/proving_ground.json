@@ -1,6 +1,6 @@
 {
   "id": "proving_ground",
-  "name": "The Proving Ground",
+  "name": "Arena de Auren",
   "kind": "wild",
   "level": 1,
   "cellSize": 4,
@@ -239,24 +239,20 @@
   },
   "npcs": [],
   "ambience": {
-    "background": "#0a0e16",
-    "abyss": "#05070b",
-    "fogNear": 26,
-    "fogFar": 92,
-    "skyColor": "#5a6f94",
-    "groundColor": "#344057",
-    "skyIntensity": 6.8,
-    "keyColor": "#b9cbe8",
-    "keyIntensity": 4.8
+    "background": "#9bbdb1",
+    "abyss": "#355849",
+    "fogNear": 36,
+    "fogFar": 120,
+    "skyColor": "#d8ebff",
+    "groundColor": "#557450",
+    "skyIntensity": 4.4,
+    "keyColor": "#fff0ca",
+    "keyIntensity": 3.7
   },
   "weather": {
-    "lightning": {
-      "first": 3,
-      "min": 7,
-      "max": 14
-    },
+    "lightning": null,
     "rain": 0,
-    "wet": 0.35,
+    "wet": 0,
     "mistWall": null
   }
 }

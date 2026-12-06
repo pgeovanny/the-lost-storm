@@ -43,7 +43,7 @@ export interface Settings {
   readonly heldSkills: HeldSkills;
 }
 
-export const SETTINGS_KEY: string = 'the-lost-storm.settings.v1';
+export const SETTINGS_KEY: string = 'eldra.settings.v2';
 
 export const DEFAULT_GRAPHICS: GraphicsSettings = { quality: 'high', showFps: false, lensWater: true, streakEffects: true };
 export const DEFAULT_HELD_SKILLS: HeldSkills = 'hold';

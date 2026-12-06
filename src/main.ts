@@ -215,7 +215,7 @@ async function start(): Promise<void> {
     drawTitleKeys();
   }
   if (lobby !== null) void lobby.feed.refresh(true);
-  let heroName: string | null = null;
+  let heroName: string | null = 'Vanguarda';
   const nameVoice: NameVoiceClient | null = createBrowserNameVoice(serverUrl);
   lobby?.feed.subscribe((board: Leaderboard | null): void => {
     if (board !== null) heroName = spokenName(board);
@@ -295,7 +295,7 @@ async function start(): Promise<void> {
     onClose: (): void => playUi('panel_close'),
     life: (): number => world.player.life,
     onTitle: (): void => {
-      if (watching === null) void leavePlay()?.open();
+      if (watching === null) { saveNow(); reloadPage(); }
     },
   });
 
@@ -391,6 +391,7 @@ async function start(): Promise<void> {
     saveNow();
     perf.left();
     playing = false;
+    hunt.show(false);
     markPlaying(document.body, false);
     quietBeds();
     releaseHeld();
@@ -515,9 +516,10 @@ async function start(): Promise<void> {
       overlays.readHud(dt);
       objectiveMarker.readHud(dt);
     }
+    hunt.show(playing && lobbyFlow?.active !== true && !hud.coversScene() && !pauseMenu.isOpen);
     const collected: Command[] = gate.collect ? [...input.collect(dt), ...touch.collect(dt)] : [];
     if (gate.queue && watching === null) {
-      hunt.step(dt, collected.length > 0 || queue.length > 0 || pauseMenu.isOpen || hud.coversScene());
+      if (!hud.coversScene() && !pauseMenu.isOpen) hunt.step(dt, collected.length > 0 || queue.length > 0);
       queue.push(...collected);
       for (const command of collected) tracker.command(command);
     }
@@ -694,7 +696,7 @@ async function start(): Promise<void> {
   wireEnter({ enter, begin: openLobby, failed: (): boolean => failed, step: HOST.quickStart ? null : createNameStep({ card: enter.parentElement ?? title, enter, lobby, fresh: save === null, store: createBrowserStore(), body: (): ReturnType<HeroPick['body']> => pick.body(), suggester: createBrowserSuggester(serverUrl), begin: openLobby, account: (): Promise<boolean> => backend.account() }) });
   if (watching === null) {
     await Promise.all([effects.ready, bootWarm, switcher.ready()]);
-    if (!playing && !flow.active) { entered = true; begin(); }
+    if (!playing && !flow.active) await flow.open();
   }
 }
 

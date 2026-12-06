@@ -182,7 +182,7 @@
     "icon": "dodge_roll",
     "animation": "roll",
     "manaCost": 0,
-    "cooldown": 1.1,
+    "cooldown": 3,
     "windup": 0.36,
     "recovery": 0.12,
     "scalesWithAttackSpeed": false,
@@ -9622,6 +9622,80 @@
       "impact": {
         "sparks": 8,
         "flash": 0.5
+      }
+    }
+  },
+  {
+    "id": "eldra_rasgo",
+    "name": "Rasgo de Veyra",
+    "description": "Corte amplo de energia dourada. Atinge os inimigos à frente.",
+    "icon": "cleave",
+    "animation": "attack",
+    "manaCost": 14,
+    "cooldown": 2.2,
+    "windup": 0.18,
+    "recovery": 0.25,
+    "scalesWithAttackSpeed": false,
+    "engageRange": 3.2,
+    "delivery": {
+      "type": "arc",
+      "reach": 3.7,
+      "arcDegrees": 125
+    },
+    "damage": {
+      "weaponPercent": 1.2,
+      "flatMin": 12,
+      "flatMax": 18
+    },
+    "knockback": 6,
+    "stagger": 0.22,
+    "shake": 0.16,
+    "hitStop": 0.035,
+    "vfx": {
+      "style": "slash",
+      "color": "#ffc66f",
+      "cue": "blade",
+      "light": 0.45,
+      "impact": {
+        "sparks": 6,
+        "flash": 0
+      }
+    }
+  },
+  {
+    "id": "eldra_ruina",
+    "name": "Ruína de Talvar",
+    "description": "Impacto de energia em área que repele e desestabiliza criaturas próximas.",
+    "icon": "thunderclap",
+    "animation": "slam_thunderclap",
+    "manaCost": 12,
+    "cooldown": 6,
+    "windup": 0.24,
+    "recovery": 0.3,
+    "scalesWithAttackSpeed": false,
+    "engageRange": 3.5,
+    "delivery": {
+      "type": "nova",
+      "radius": 4.6
+    },
+    "damage": {
+      "weaponPercent": 1.1,
+      "flatMin": 8,
+      "flatMax": 12
+    },
+    "knockback": 14,
+    "stagger": 1.1,
+    "shake": 0.55,
+    "hitStop": 0.07,
+    "category": "area",
+    "vfx": {
+      "style": "shockwave",
+      "color": "#8de3ff",
+      "cue": "ground",
+      "light": 0.55,
+      "impact": {
+        "sparks": 14,
+        "flash": 1.6
       }
     }
   }

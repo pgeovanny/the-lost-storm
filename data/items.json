@@ -162,7 +162,7 @@
   "bases": [
     {
       "id": "rusted_blade",
-      "name": "Rusted Blade",
+      "name": "Espada de Aprendiz",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -1471,7 +1471,7 @@
     },
     {
       "id": "traveller_coat",
-      "name": "Traveller's Coat",
+      "name": "Colete de Aprendiz",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -1504,7 +1504,7 @@
     },
     {
       "id": "traveller_trousers",
-      "name": "Traveller's Trousers",
+      "name": "Calças de Aprendiz",
       "slot": "legs",
       "material": "cloth",
       "icon": "legs",
@@ -1537,7 +1537,7 @@
     },
     {
       "id": "traveller_boots",
-      "name": "Traveller's Boots",
+      "name": "Botas de Aprendiz",
       "slot": "feet",
       "material": "cloth",
       "icon": "boots",

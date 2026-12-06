@@ -1,7 +1,7 @@
 [
   {
     "id": "out_of_the_mist",
-    "name": "Out of the Mist",
+    "name": "Primeiros passos",
     "requires": [],
     "when": [
       {
@@ -15,7 +15,7 @@
       {
         "id": "leave",
         "type": "either",
-        "text": "Leave the In-Between",
+        "text": "Ative o portal de Varda.",
         "paths": [
           {
             "id": "hall",
@@ -24,7 +24,7 @@
             "x": 14,
             "z": 30,
             "radius": 6,
-            "text": "Leave the In-Between"
+            "text": "Ative o portal de Varda."
           },
           {
             "id": "rerouted",
@@ -33,7 +33,7 @@
             "x": 24,
             "z": 20,
             "radius": 8,
-            "text": "Reach the fire",
+            "text": "Ative o portal de Varda.",
             "when": [
               {
                 "type": "flag",
@@ -51,7 +51,7 @@
   },
   {
     "id": "to_the_waystation",
-    "name": "Find shelter",
+    "name": "Refúgio em Auren",
     "requires": [
       "out_of_the_mist",
       "the_first_taker"
@@ -64,7 +64,7 @@
         "x": 24,
         "z": 20,
         "radius": 8,
-        "text": "Reach the fire",
+        "text": "Alcance a cidade de Auren.",
         "sets": {
           "camp": "reached"
         }
@@ -73,7 +73,7 @@
   },
   {
     "id": "the_first_taker",
-    "name": "The First Moment",
+    "name": "Ecos de Varda",
     "requires": [
       "out_of_the_mist"
     ],
@@ -82,7 +82,7 @@
       {
         "id": "put_down",
         "type": "moment",
-        "text": "Watch for lightning. It reveals a memory caught in time.",
+        "text": "Encontre e conclua um evento de combate em Varda.",
         "sets": {
           "first_moment": "cleared"
         }
@@ -91,7 +91,7 @@
   },
   {
     "id": "wardens_lesson",
-    "name": "The Warden's Lesson",
+    "name": "O mentor de Auren",
     "requires": [
       "to_the_waystation",
       "the_first_taker"
@@ -102,7 +102,7 @@
         "type": "talk",
         "npc": "warden_guide",
         "talk": "warden_guide_lesson",
-        "text": "Talk to the Warden Guide",
+        "text": "Fale com o mentor.",
         "sets": {
           "fire_lesson": "given"
         }
@@ -111,7 +111,7 @@
   },
   {
     "id": "the_gate",
-    "name": "The Last Gate",
+    "name": "Guardião de Varda",
     "requires": [
       "wardens_lesson"
     ],
@@ -120,7 +120,7 @@
         "id": "defeat",
         "type": "defeat",
         "monster": "timekeeper_gatekeeper",
-        "text": "",
+        "text": "Derrote o Guardião de Varda.",
         "waiting": "The Last Gate opens at level 8",
         "when": [
           {
@@ -136,7 +136,7 @@
   },
   {
     "id": "the_bottom",
-    "name": "The Bottom of the Hourfall",
+    "name": "Cavernas de Varda",
     "requires": [],
     "when": [
       {
@@ -222,7 +222,7 @@
   },
   {
     "id": "the_count",
-    "name": "The Count",
+    "name": "A ameaça nas ruínas",
     "requires": [],
     "when": [
       {
@@ -255,7 +255,7 @@
   },
   {
     "id": "the_next_count",
-    "name": "The Next Count",
+    "name": "Uma nova fronteira",
     "requires": [
       "the_count"
     ],
@@ -289,7 +289,7 @@
   },
   {
     "id": "the_mended",
-    "name": "The Mended",
+    "name": "Caminhos corrompidos",
     "requires": [],
     "when": [
       {
@@ -336,7 +336,7 @@
   },
   {
     "id": "the_storm",
-    "name": "The Storm",
+    "name": "Olho da tempestade",
     "requires": [],
     "when": [
       {
@@ -400,7 +400,7 @@
   },
   {
     "id": "a_way_out",
-    "name": "A Way Out",
+    "name": "Rota de fuga",
     "requires": [],
     "when": [
       {
@@ -441,7 +441,7 @@
   },
   {
     "id": "the_shared_threshold",
-    "name": "The Shared Threshold",
+    "name": "A travessia",
     "requires": [
       "a_way_out"
     ],
@@ -493,7 +493,7 @@
   },
   {
     "id": "left_for_others",
-    "name": "Left for Others",
+    "name": "Suprimentos",
     "requires": [],
     "when": [
       {
@@ -523,7 +523,7 @@
   },
   {
     "id": "the_untouched_again",
-    "name": "Left as You Found It",
+    "name": "Retorno a Auren",
     "requires": [],
     "when": [
       {
@@ -551,7 +551,7 @@
   },
   {
     "id": "the_untouched",
-    "name": "What You Left",
+    "name": "O legado",
     "requires": [
       "the_count"
     ],
@@ -581,7 +581,7 @@
   },
   {
     "id": "the_stilled",
-    "name": "The Stilled",
+    "name": "Terras silenciosas",
     "requires": [],
     "when": [
       {

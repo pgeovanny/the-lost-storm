@@ -32,22 +32,22 @@ const MAP = {
   labelKeep: { here: 4, landmark: 3, named: 2, level: 1 },
   hintAway: 'Stand on a waypoint to travel',
   hintReady: 'Choose a lit waypoint to travel',
-  hintNone: 'No other waypoint found yet',
+  hintNone: 'Nenhum outro portal descoberto',
   ids: { fog: 'atlas-fog-mask', clear: 'atlas-fog-clear', grain: 'atlas-grain' },
-  markNames: { town: 'Town', wild: 'Wilds', boss: 'Boss lair', void: 'Void' },
-  stateNames: { here: 'You are here', travel: 'Travel here', found: 'Waypoint found', unfound: 'Waypoint not yet found', none: 'No waypoint: reached on foot', reachable: 'Unexplored', locked: 'The way is barred', unknown: 'Undiscovered' },
+  markNames: { town: 'Cidade', wild: 'Campo de caça', boss: 'Covil do chefe', void: 'Fenda' },
+  stateNames: { here: 'Você está aqui', travel: 'Viajar', found: 'Portal descoberto', unfound: 'Portal não descoberto', none: 'Acesso a pé', reachable: 'Inexplorado', locked: 'Caminho bloqueado', unknown: 'Desconhecido' },
 } as const;
 
 const PLACE_STATES: readonly PlaceState[] = ['here', 'visited', 'reachable', 'locked', 'unknown'];
 const ROAD_STATES: readonly RoadState[] = ['open', 'locked', 'hidden'];
 const LEGEND: readonly { readonly mark: ZoneMark; readonly waypoint: boolean; readonly state: string; readonly text: string }[] = [
-  { mark: 'town', waypoint: false, state: 'visited', text: 'Town' },
-  { mark: 'wild', waypoint: false, state: 'visited', text: 'Wilds' },
-  { mark: 'boss', waypoint: false, state: 'visited', text: 'Boss lair' },
-  { mark: 'void', waypoint: false, state: 'visited', text: 'Void' },
-  { mark: 'wild', waypoint: true, state: 'visited found', text: 'Waypoint' },
-  { mark: 'wild', waypoint: false, state: 'here', text: 'You are here' },
-  { mark: 'wild', waypoint: false, state: 'reachable', text: 'Unexplored' },
+  { mark: 'town', waypoint: false, state: 'visited', text: 'Cidade' },
+  { mark: 'wild', waypoint: false, state: 'visited', text: 'Campo de caça' },
+  { mark: 'boss', waypoint: false, state: 'visited', text: 'Covil do chefe' },
+  { mark: 'void', waypoint: false, state: 'visited', text: 'Fenda' },
+  { mark: 'wild', waypoint: true, state: 'visited found', text: 'Portal' },
+  { mark: 'wild', waypoint: false, state: 'here', text: 'Você está aqui' },
+  { mark: 'wild', waypoint: false, state: 'reachable', text: 'Inexplorado' },
 ];
 
 interface NodeView {
@@ -150,7 +150,7 @@ export function createMapPanel(parent: HTMLElement, context: HudContext, close: 
   const rail: HTMLDivElement = el('div', 'atlas-rail', head);
   const actList: HTMLDivElement = el('div', 'atlas-acts hidden', rail);
   actList.setAttribute('role', 'tablist');
-  actList.setAttribute('aria-label', 'Acts');
+  actList.setAttribute('aria-label', 'Regiões');
   const townZone: ZoneDef | undefined = world.content.zones.get(world.content.world.town);
   const townButton: HTMLButtonElement = el('button', 'atlas-town hidden', rail);
   townButton.type = 'button';

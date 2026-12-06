@@ -141,10 +141,10 @@ const PANEL_OVERLAY: Readonly<Record<HudPanel, OverlayId>> = {
 };
 
 const PANEL_NAME: Readonly<Record<HudPanel, string>> = {
-  inventory: 'Inventory',
-  character: 'Character',
-  tree: 'Skill Tree',
-  map: 'Map',
+  inventory: 'Mochila',
+  character: 'Atributos',
+  tree: 'Maestria',
+  map: 'Mapa',
 };
 
 
@@ -283,11 +283,11 @@ export function createHud(root: HTMLElement, api: HudApi): Hud {
   }
 
   const keyOf = (action: ActionId): string => api.settings.keys().labelOf(action);
-  buttons.inventory = createMenuButton(row, 'inventory', 'Inventory', keyOf('inventory'), (): void => fromRow((): void => toggle('inventory')), track);
-  buttons.character = createMenuButton(row, 'character', 'Character', keyOf('character'), (): void => fromRow((): void => toggle('character')), track);
+  buttons.inventory = createMenuButton(row, 'inventory', 'Mochila', keyOf('inventory'), (): void => fromRow((): void => toggle('inventory')), track);
+  buttons.character = createMenuButton(row, 'character', 'Atributos', keyOf('character'), (): void => fromRow((): void => toggle('character')), track);
   const skillBar: SkillBar = createSkillBar(row, context, track);
-  buttons.tree = createMenuButton(row, 'tree', 'Skill Tree', keyOf('tree'), (): void => fromRow((): void => toggle('tree')), track);
-  buttons.map = createMenuButton(row, 'map', 'Map', keyOf('map'), (): void => fromRow((): void => toggle('map')), track);
+  buttons.tree = createMenuButton(row, 'tree', 'Maestria', keyOf('tree'), (): void => fromRow((): void => toggle('tree')), track);
+  buttons.map = createMenuButton(row, 'map', 'Mapa', keyOf('map'), (): void => fromRow((): void => toggle('map')), track);
   const corner: HTMLDivElement = createVolumeButton(row, api.audio, track, (): void => fromRow((): void => api.openSettings('sound')));
   const feedback: (() => void) | null = api.feedback;
   if (feedback !== null) createFeedbackButton(corner, track, (): void => fromRow(feedback));

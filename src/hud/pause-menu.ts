@@ -168,7 +168,7 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
       feedback();
     });
   }
-  button(main, 'pause-btn', 'Voltar ao início', (): void => {
+  button(main, 'pause-btn', 'Recarregar mundo', (): void => {
     api.close();
     hooks.onTitle();
   });

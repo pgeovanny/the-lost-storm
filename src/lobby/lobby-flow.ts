@@ -112,7 +112,7 @@ function lend(screen: LobbyScreen, hud: HTMLElement, selector: string, open: () 
 
 export function createLobbyFlow(parts: LobbyFlowParts): LobbyFlow {
   const characters: CharacterControls = createCharacterControls(parts.content, parts.characters);
-  const straight = (): boolean => startsInPlay(HOST, parts.entered());
+  const straight = (): boolean => HOST.quickStart || startsInPlay(HOST, parts.entered());
   let wentStraight: boolean = false;
   const view = (): LobbyView => {
     const sheet: SheetView = parts.view();
@@ -307,7 +307,7 @@ export function createLobbyFlow(parts: LobbyFlowParts): LobbyFlow {
     );
   };
 
-  if (characters.resuming) void resume();
+  if (characters.resuming && !HOST.quickStart) void resume();
   const fps: LobbyFps = createLobbyFps(parts.root, parts.showFps, parts.qualityTier);
 
   return {

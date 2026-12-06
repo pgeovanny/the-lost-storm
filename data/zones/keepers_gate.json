@@ -1,6 +1,6 @@
 {
   "id": "keepers_gate",
-  "name": "The Last Gate",
+  "name": "Santuário do Guardião de Varda",
   "kind": "wild",
   "level": 1,
   "levelUpTo": 20,
@@ -265,7 +265,13 @@
         "x": 18,
         "z": 10.5
       },
-      "requires": [{"type": "flag", "flag": "keeper_defeated", "is": "defeated"}],
+      "requires": [
+        {
+          "type": "flag",
+          "flag": "keeper_defeated",
+          "is": "defeated"
+        }
+      ],
       "lockedHint": "",
       "hiddenWhenLocked": true
     }
@@ -276,27 +282,25 @@
   },
   "checkpoints": [],
   "waypoint": null,
-  "markerSurfaces": {"stone": "hall_stone"},
+  "markerSurfaces": {
+    "stone": "hall_stone"
+  },
   "npcs": [],
   "ambience": {
-    "background": "#0a0e16",
-    "abyss": "#05070b",
-    "fogNear": 34,
-    "fogFar": 110,
-    "skyColor": "#5a6f94",
-    "groundColor": "#344057",
-    "skyIntensity": 6.8,
-    "keyColor": "#b9cbe8",
-    "keyIntensity": 4.8
+    "background": "#9bbdb1",
+    "abyss": "#355849",
+    "fogNear": 36,
+    "fogFar": 120,
+    "skyColor": "#d8ebff",
+    "groundColor": "#557450",
+    "skyIntensity": 4.4,
+    "keyColor": "#fff0ca",
+    "keyIntensity": 3.7
   },
   "weather": {
-    "lightning": {
-      "first": 1.0,
-      "min": 4,
-      "max": 8
-    },
-    "rain": 0.85,
-    "wet": 0.6,
+    "lightning": null,
+    "rain": 0,
+    "wet": 0,
     "mistWall": null
   }
 }

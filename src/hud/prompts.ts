@@ -12,8 +12,8 @@ export interface DeviceWords {
 }
 
 export const PROMPT_WORDS: Readonly<Record<'desk' | 'touch', DeviceWords>> = {
-  desk: { gestures: { use: 'Click', alternate: 'Right click' }, join: ' · ' },
-  touch: { gestures: { use: 'Tap', alternate: null }, join: ' · ' },
+  desk: { gestures: { use: 'Clique', alternate: 'Botão direito' }, join: ' · ' },
+  touch: { gestures: { use: 'Toque', alternate: null }, join: ' · ' },
 };
 
 export function use(does: string, key: string | null = null): Prompt {
@@ -34,11 +34,11 @@ export function promptText(touch: boolean, ...prompts: readonly Prompt[]): strin
     .flatMap((prompt: Prompt): string[] => {
       const verb: string | null = words.gestures[prompt.gesture];
       if (verb === null) return [];
-      return [touch || prompt.key === null ? `${verb} to ${prompt.does}` : `${verb} or press ${prompt.key} to ${prompt.does}`];
+      return [touch || prompt.key === null ? `${verb} para ${prompt.does}` : `${verb} ou pressione ${prompt.key} para ${prompt.does}`];
     })
     .join(words.join);
 }
 
 export function openWith(touch: boolean, panel: string, key: string): string {
-  return touch ? `Open the ${panel} from the top bar` : `Open the ${panel} with ${key}`;
+  return touch ? `Abra ${panel} pela barra` : `Abra ${panel} com ${key}`;
 }

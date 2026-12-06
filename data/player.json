@@ -9,7 +9,7 @@
     },
     {
       "id": "woman",
-      "name": "Humana",
+      "name": "Vanguarda (feminina)",
       "rig": "hero_woman",
       "names": "woman",
       "voice": "EXAVITQu4vr4xnSDxMaL"
@@ -97,6 +97,14 @@
     {
       "skill": "dodge_roll",
       "level": 1
+    },
+    {
+      "skill": "eldra_rasgo",
+      "level": 1
+    },
+    {
+      "skill": "eldra_ruina",
+      "level": 4
     }
   ],
   "skillBar": [
@@ -108,33 +116,33 @@
       "label": "ATQ"
     },
     {
-      "skill": null,
+      "skill": "eldra_rasgo",
       "bindings": [
         "KeyQ"
       ],
       "label": "Q"
     },
     {
-      "skill": null,
+      "skill": "eldra_ruina",
       "bindings": [
-        "KeyW",
+        "KeyR",
         "mouse_right"
       ],
-      "label": "W"
-    },
-    {
-      "skill": null,
-      "bindings": [
-        "KeyE"
-      ],
-      "label": "E"
-    },
-    {
-      "skill": null,
-      "bindings": [
-        "KeyR"
-      ],
       "label": "R"
+    },
+    {
+      "skill": null,
+      "bindings": [
+        "KeyF"
+      ],
+      "label": "F"
+    },
+    {
+      "skill": null,
+      "bindings": [
+        "KeyZ"
+      ],
+      "label": "Z"
     },
     {
       "skill": "dodge_roll",
@@ -146,9 +154,9 @@
     {
       "skill": "ember_swift",
       "bindings": [
-        "KeyG"
+        "KeyX"
       ],
-      "label": "G",
+      "label": "X",
       "whenLearned": true
     }
   ],

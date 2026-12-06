@@ -18,10 +18,10 @@ export function createEldraHunt(world: World, send: (command: Command) => void):
   panel.hidden = true;
   panel.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:70;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;background:#101b24ee;color:#eadab2;border:1px solid #9b8558;border-radius:7px;padding:7px 10px;font:600 12px system-ui;box-shadow:0 3px 12px #0008';
   const title = document.createElement('strong');
-  title.textContent = 'ELDRA • 0.1.0';
+  title.textContent = 'ELDRA • 0.2.0';
   panel.append(title);
   const toggle = document.createElement('button');
-  toggle.textContent = 'Caça: OFF';
+  toggle.textContent = 'Caça [B]: OFF';
   panel.append(toggle);
   const mode = document.createElement('select');
   for (const id of Object.keys(labels) as Doctrine[]) {
@@ -59,11 +59,17 @@ export function createEldraHunt(world: World, send: (command: Command) => void):
   let enabled = false;
   let wait = 0;
   let manualWait = 0;
-  toggle.addEventListener('click', (): void => {
+  const toggleHunt = (): void => {
     enabled = !enabled;
-    toggle.textContent = enabled ? 'Caça: ON' : 'Caça: OFF';
+    toggle.textContent = enabled ? 'Caça [B]: ON' : 'Caça [B]: OFF';
     toggle.style.color = enabled ? '#aaf2b2' : '#f5e5c3';
     if (!enabled) send({ type: 'stop' });
+  };
+  toggle.addEventListener('click', toggleHunt);
+  window.addEventListener('keydown', (event: KeyboardEvent): void => {
+    if (panel.hidden || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return;
+    if (event.code === 'KeyB') { event.preventDefault(); toggleHunt(); }
+    if (event.code === 'KeyK') { event.preventDefault(); mode.focus(); }
   });
   function ratio(input: HTMLInputElement, fallback: number): number {
     const n = Number(input.value);
@@ -73,7 +79,7 @@ export function createEldraHunt(world: World, send: (command: Command) => void):
     return Math.hypot(monster.pos.x - world.player.pos.x, monster.pos.z - world.player.pos.z);
   }
   return {
-    show(on: boolean): void { panel.style.display = on ? 'flex' : 'none'; panel.hidden = !on; },
+    show(on: boolean): void { if (panel.hidden === !on) return; panel.style.display = on ? 'flex' : 'none'; panel.hidden = !on; },
     step(dt: number, manual: boolean): void {
       const player = world.player;
       if (manual) manualWait = 1.0;
