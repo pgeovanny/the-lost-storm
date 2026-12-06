@@ -26,8 +26,8 @@ interface Column {
 }
 
 const COLUMNS: readonly Column[] = [
-  { title: 'Defence', rows: DEFENCE_ROWS },
-  { title: 'Offence', rows: OFFENCE_ROWS },
+  { title: 'Defesa', rows: DEFENCE_ROWS },
+  { title: 'Ataque', rows: OFFENCE_ROWS },
 ];
 
 export interface CharacterPanel extends PanelView {
@@ -99,8 +99,8 @@ function rowTip(row: SheetRow, sheet: CharacterSheet): HTMLElement {
 
 export function foundTip(found: readonly FoundLine[]): HTMLElement {
   const tip: HTMLDivElement = el('div', 'tip cs-tip', null);
-  label('cs-tip-title', 'Items found', tip);
-  if (found.length === 0) label('cs-tip-note', 'None yet', tip);
+  label('cs-tip-title', 'Itens encontrados', tip);
+  if (found.length === 0) label('cs-tip-note', 'Nenhum ainda', tip);
   for (const entry of found) line(tip, entry.name, countText(entry.count));
   return tip;
 }
@@ -119,9 +119,9 @@ interface RecordView {
 function skillTip(skill: SkillOffence): HTMLElement {
   const tip: HTMLDivElement = el('div', 'tip cs-tip', null);
   label('cs-tip-title', skill.name, tip);
-  line(tip, 'Weapon damage', `${Math.round(skill.weaponPercent * 100)}%`);
-  line(tip, 'Time per use', `${skill.cycle.toFixed(2)}s`);
-  if (skill.manaCost > 0) line(tip, 'Mana cost', String(skill.manaCost));
+  line(tip, 'Dano da arma', `${Math.round(skill.weaponPercent * 100)}%`);
+  line(tip, 'Tempo por uso', `${skill.cycle.toFixed(2)}s`);
+  if (skill.manaCost > 0) line(tip, 'Custo de mana', String(skill.manaCost));
   return tip;
 }
 
@@ -131,8 +131,8 @@ export function createCharacterPanel(parent: HTMLElement, context: HudContext, i
   const views: Animated[] = [];
 
   const head: HTMLDivElement = el('div', 'cs-head', element);
-  const levelView: Animated = animated(label('cs-level', '', head), (values: readonly number[]): string => `Level ${Math.round(values[0] ?? 0)}`);
-  const xpView: Animated = animated(label('cs-xp', '', head), (values: readonly number[]): string => (sheet.atMaxLevel ? 'Max level' : `${Math.round(values[0] ?? 0)} / ${Math.round(values[1] ?? 0)} XP`));
+  const levelView: Animated = animated(label('cs-level', '', head), (values: readonly number[]): string => `Nível ${Math.round(values[0] ?? 0)}`);
+  const xpView: Animated = animated(label('cs-xp', '', head), (values: readonly number[]): string => (sheet.atMaxLevel ? 'Nível máximo' : `${Math.round(values[0] ?? 0)} / ${Math.round(values[1] ?? 0)} XP`));
   const track: HTMLDivElement = el('div', 'cs-track', element);
   const fill: HTMLDivElement = el('div', 'cs-fill', track);
   views.push(levelView, xpView);

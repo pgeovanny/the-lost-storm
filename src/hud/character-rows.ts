@@ -29,48 +29,48 @@ function single(name: string, id: StatId, format: SheetRow['format']): SheetRow 
 }
 
 export const DEFENCE_ROWS: readonly SheetRow[] = [
-  single('Life', 'maxLife', whole),
+  single('Vida', 'maxLife', whole),
   single('Mana', 'maxMana', whole),
-  single('Life regeneration', 'lifeRegen', perSecond),
-  single('Mana regeneration', 'manaRegen', perSecond),
-  single('Armour', 'armour', whole),
+  single('Regeneração de vida', 'lifeRegen', perSecond),
+  single('Regeneração de mana', 'manaRegen', perSecond),
+  single('Armadura', 'armour', whole),
   {
-    name: 'Hit reduction',
+    name: 'Redução de dano',
     note: `Every hit taken is cut by armour ÷ (armour + ${ARMOUR_HALF_POINT}), at any level.`,
     read: (sheet: CharacterSheet, source: Source): readonly number[] => (source === 'total' ? [sheet.armourReduction] : [0]),
     format: percent,
   },
   {
-    name: 'Storm resistance',
+    name: 'Resistência a tempestade',
     note: 'Cuts storm hits, up to the cap. Deeper storm tiers take some of it away.',
     read: (sheet: CharacterSheet, source: Source): readonly number[] => [stat(sheet, 'stormResist', source)],
     format: percent,
   },
   {
-    name: 'Frost resistance',
+    name: 'Resistência a gelo',
     note: 'Cuts frost hits, up to the cap. Deeper storm tiers take some of it away.',
     read: (sheet: CharacterSheet, source: Source): readonly number[] => [stat(sheet, 'frostResist', source)],
     format: percent,
   },
-  single('Movement speed', 'moveSpeed', tenths),
+  single('Velocidade de movimento', 'moveSpeed', tenths),
 ];
 
 export const OFFENCE_ROWS: readonly SheetRow[] = [
   {
-    name: 'Weapon damage',
+    name: 'Dano da arma',
     note: null,
     read: (sheet: CharacterSheet, source: Source): readonly number[] => [stat(sheet, 'damageMin', source), stat(sheet, 'damageMax', source)],
     format: range,
   },
-  single('Damage bonus', 'damagePercent', bonus),
-  single('Attack speed', 'attackSpeed', percent),
-  single('Critical chance', 'critChance', percentTenth),
-  single('Critical multiplier', 'critMultiplier', percent),
-  single('Gold found', 'goldFind', percent),
+  single('Bônus de dano', 'damagePercent', bonus),
+  single('Velocidade de ataque', 'attackSpeed', percent),
+  single('Chance crítica', 'critChance', percentTenth),
+  single('Multiplicador crítico', 'critMultiplier', percent),
+  single('Ouro encontrado', 'goldFind', percent),
 ];
 
 export const SOURCES: readonly { readonly source: Source; readonly title: string }[] = [
   { source: 'base', title: 'Base' },
-  { source: 'gear', title: 'Gear' },
-  { source: 'tree', title: 'Skill Tree' },
+  { source: 'gear', title: 'Equipamentos' },
+  { source: 'tree', title: 'Árvore de habilidades' },
 ];

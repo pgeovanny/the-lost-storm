@@ -6,7 +6,7 @@
   "rarities": [
     {
       "id": "common",
-      "name": "Common",
+      "name": "Comum",
       "color": "#c9ccd1",
       "weight": 58,
       "affixMin": 0,
@@ -14,7 +14,7 @@
     },
     {
       "id": "magic",
-      "name": "Magic",
+      "name": "Mágico",
       "color": "#6fa8ff",
       "weight": 29,
       "affixMin": 1,
@@ -22,7 +22,7 @@
     },
     {
       "id": "rare",
-      "name": "Rare",
+      "name": "Raro",
       "color": "#f1d06b",
       "marker": "shaft",
       "weight": 11,
@@ -31,7 +31,7 @@
     },
     {
       "id": "stormtouched",
-      "name": "Legendary",
+      "name": "Lendário",
       "color": "#ff9a4a",
       "marker": "shaft",
       "weight": 1,

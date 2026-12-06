@@ -38,33 +38,33 @@ export function threatFor(content: Content, visited: readonly string[], zone: Zo
 }
 
 export const TOOLTIP_WORDS: { readonly unverified: string; readonly unidentified: string; readonly unread: string } = {
-  unverified: 'Unverified',
-  unidentified: 'Unidentified',
-  unread: 'Its lines are hidden until the Appraiser in the Hideout reads it.',
+  unverified: 'Não verificado',
+  unidentified: 'Não identificado',
+  unread: 'Identifique o item com o avaliador do refúgio.',
 };
 
 const MATERIAL_NAMES: Readonly<Record<ArmourMaterial, string>> = {
-  cloth: 'Cloth',
-  leather: 'Leather',
-  mail: 'Mail',
-  plate: 'Plate',
+  cloth: 'Tecido',
+  leather: 'Couro',
+  mail: 'Malha',
+  plate: 'Placas',
 };
 
 export const USE_WORDS: Readonly<Record<ItemUse['type'], string>> = {
-  portal: 'Opens a way to the Hideout. Step through it again to come back here.',
+  portal: 'Abre um portal para o refúgio. Atravesse novamente para retornar.',
 };
 
 const VERDICT_WORDS: Readonly<Record<VerdictKind, string>> = {
-  better: 'Better',
-  worse: 'Worse',
-  trade: 'Trade',
-  same: 'Same',
-  switch: 'Other weapon',
+  better: 'Melhor',
+  worse: 'Pior',
+  trade: 'Troca',
+  same: 'Equivalente',
+  switch: 'Outra arma',
 };
 
 function deltaClass(delta: number | null): string {
   if (delta === null || delta === 0) return '';
-  return delta > 0 ? ' better' : ' worse';
+  return delta > 0 ? ' melhor' : ' pior';
 }
 
 function appendRow(parent: HTMLElement, row: ReadingRow, className: string): void {
@@ -78,8 +78,8 @@ function appendHeadline(parent: HTMLElement, headline: Headline): void {
   const block: HTMLDivElement = el('div', 'tip-headline', parent);
   if (headline.kind === 'damage') {
     label('tip-headline-value', `${Math.round(headline.min)}–${Math.round(headline.max)}`, block);
-    label('tip-headline-name', 'Damage', block);
-    if (headline.delta !== null && headline.delta !== 0) label(`tip-delta${deltaClass(headline.delta)}`, `${headline.delta > 0 ? '+' : '−'}${Math.abs(headline.delta)} base hit`, block);
+    label('tip-headline-name', 'Dano', block);
+    if (headline.delta !== null && headline.delta !== 0) label(`tip-delta${deltaClass(headline.delta)}`, `${headline.delta > 0 ? '+' : '−'}${Math.abs(headline.delta)} dano base`, block);
     return;
   }
   label('tip-headline-value', headline.row.text, block);
@@ -128,7 +128,7 @@ function itemCard(api: HudApi, item: ItemInstance, equipped: ItemInstance | null
   const material: ArmourMaterial | null = base?.material ?? null;
   const kind: string = slot === null ? '' : material === null ? SLOT_NAMES[slot] : `${MATERIAL_NAMES[material]} ${SLOT_NAMES[slot]}`;
   label('tip-sub', slot === null ? rarity.name : `${rarity.name} ${kind}`, heading);
-  label('tip-sub', `Item level ${item.level}`, heading);
+  label('tip-sub', `Nível do item ${item.level}`, heading);
   if (base !== null && base.stack > 1) label('tip-sub', heldText(countOf(item), base.stack), heading);
   if (api.unverified(item)) label('tip-sub tip-unverified', TOOLTIP_WORDS.unverified, heading);
   if (isUnidentified(item)) {
@@ -160,7 +160,7 @@ export function itemTooltip(api: HudApi, item: ItemInstance, equipped: ItemInsta
   pair.append(itemCard(api, item, equipped, !worn, hint, 'tip'));
   if (equipped !== null && !isUnidentified(item)) {
     const side: HTMLElement = itemCard(api, equipped, null, false, null, 'tip tip-equipped');
-    label('tip-sub', 'Equipped', side);
+    label('tip-sub', 'Equipado', side);
     pair.append(side);
   }
   return pair;

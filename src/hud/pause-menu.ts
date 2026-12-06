@@ -27,7 +27,7 @@ import type { OverlayManager } from './overlays.ts';
 
 const PAUSE_ROWS: { readonly base: number } = { base: 3 };
 
-const SECTION_LABELS: Readonly<Record<SettingsSection, string>> = { graphics: 'Graphics', sound: 'Sound', controls: 'Controls', loot: 'Loot' };
+const SECTION_LABELS: Readonly<Record<SettingsSection, string>> = { graphics: 'Gráficos', sound: 'Som', controls: 'Controles', loot: 'Coleta' };
 
 export interface PauseHooks {
   readonly settings: SettingsStore;
@@ -92,7 +92,7 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
       button(tabs, 'set-tab', SECTION_LABELS[id], (): void => showSection(id)),
     );
   }
-  button(head, 'set-text-btn', 'Back', (): void => setView('main'));
+  button(head, 'set-text-btn', 'Voltar', (): void => setView('main'));
 
   const body: HTMLDivElement = el('div', 'set-body', settingsView);
   const pages: Map<SettingsSection, HTMLDivElement> = new Map<SettingsSection, HTMLDivElement>();
@@ -141,8 +141,8 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
 
   const resume = (): void => api.close();
 
-  button(main, 'pause-btn', 'Back to the game', resume);
-  button(main, 'pause-btn', 'Settings', (): void => setView('settings'));
+  button(main, 'pause-btn', 'Voltar ao jogo', resume);
+  button(main, 'pause-btn', 'Configurações', (): void => setView('settings'));
   let rows: number = PAUSE_ROWS.base;
   if (LINK_SET.share !== null) {
     rows += 1;
@@ -168,7 +168,7 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
       feedback();
     });
   }
-  button(main, 'pause-btn', 'Back to lobby', (): void => {
+  button(main, 'pause-btn', 'Voltar ao início', (): void => {
     api.close();
     hooks.onTitle();
   });

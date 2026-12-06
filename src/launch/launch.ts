@@ -175,13 +175,13 @@ export function startLaunch(options: LaunchOptions): Launch {
       zone = world.zone.id;
       level = world.player.level;
       if (playing && titleCard?.isOpen === true) titleCard.close();
-      stepAskLine(world, dt, playing);
+      if (loop !== null) stepAskLine(world, dt, playing);
       if (!playing) return;
       played = addPlayed(played, dt);
       unsaved += dt;
       if (unsaved > LAUNCH.saveEvery) savePlayed();
       const progress: Progress = { flags: world.player.flags, ended: endedActs(world) };
-      if (!endTaken && isSliceComplete(ALPHA_RULES, progress)) endWait += dt;
+      if (loop !== null && !endTaken && isSliceComplete(ALPHA_RULES, progress)) endWait += dt;
       if (!endTaken && endWait >= LAUNCH.endDelay && takeEndCard(progress)) {
         endTaken = true;
         options.onEnd();
