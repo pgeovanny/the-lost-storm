@@ -46,7 +46,7 @@ const PROFILES = [
     ]
   }
 ] as const;
-export function labRequested(): boolean { return new URLSearchParams(window.location.search).get('lab') === '1'; }
+export { labRequested } from './mode.ts';
 function selection(): typeof PROFILES[number] { return PROFILES.find(p => p.id === new URLSearchParams(window.location.search).get('kit')) ?? PROFILES[0]; }
 export function labContent(content: Content): Content {
   const base = content.zones.get('proving_ground');
@@ -84,7 +84,7 @@ export function mountLab(world: World): void {
   const button=(label:string,fn:()=>void):void=>{const b=document.createElement('button');b.textContent=label;b.style.cssText='display:block;width:100%;padding:6px;margin:5px 0;background:#253c50;color:#eee;border:1px solid #746549;border-radius:4px';b.onclick=fn;panel.append(b)};
   button('Restaurar vida / Ímpeto / recargas',()=>{refillHero(world);for(const key of Object.keys(world.player.cooldowns))delete world.player.cooldowns[key]});
   button('Reiniciar treinamento',()=>window.location.reload());
-  button('Voltar à aventura',()=>{const url=new URL(window.location.href);url.searchParams.delete('lab');url.searchParams.delete('kit');window.location.href=url.toString()});
+  button('Voltar à aventura',()=>{const url=new URL(window.location.href);url.pathname='/adventure/';url.search='';url.hash='';window.location.href=url.toString()});
   const hint=document.createElement('small');hint.textContent='O: equipamentos • P: atributos • Q/R/F/Z/X/V/T/G: técnicas • Espaço: esquiva';hint.style.cssText='display:block;margin-top:8px;color:#b9c6d3;line-height:1.6';panel.append(hint);
   for(const event of ['pointerdown','pointerup','click','keydown','keyup','wheel'])panel.addEventListener(event,e=>e.stopPropagation());
   document.body.append(panel);

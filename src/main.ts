@@ -699,7 +699,8 @@ async function start(): Promise<void> {
   wireEnter({ enter, begin: openLobby, failed: (): boolean => failed, step: HOST.quickStart ? null : createNameStep({ card: enter.parentElement ?? title, enter, lobby, fresh: save === null, store: createBrowserStore(), body: (): ReturnType<HeroPick['body']> => pick.body(), suggester: createBrowserSuggester(serverUrl), begin: openLobby, account: (): Promise<boolean> => backend.account() }) });
   if (watching === null) {
     await Promise.all([effects.ready, bootWarm, switcher.ready()]);
-    if (!playing && !flow.active) await flow.open();
+    if (labRequested() && !playing) { entered = true; begin(); }
+    else if (!playing && !flow.active) await flow.open();
   }
 }
 

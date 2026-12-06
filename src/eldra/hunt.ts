@@ -18,7 +18,7 @@ export function createEldraHunt(world: World, send: (command: Command) => void):
   panel.hidden = true;
   panel.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:70;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;background:#101b24ee;color:#eadab2;border:1px solid #9b8558;border-radius:7px;padding:7px 10px;font:600 12px system-ui;box-shadow:0 3px 12px #0008';
   const title = document.createElement('strong');
-  title.textContent = 'ELDRA • 0.4.0';
+  title.textContent = 'ELDRA • 0.4.1';
   panel.append(title);
   const toggle = document.createElement('button');
   toggle.textContent = 'Caça [B]: OFF';

@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -12,6 +12,10 @@ const version = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' })
 writeFileSync(join(root, 'version.txt'), version + '\n');
 writeFileSync(join(root, 'index.html'), '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/play/"><title>ELDRA — Teste</title><a href="/play/">Entrar no jogo</a></html>');
 writeFileSync(join(root, 'lab.html'), '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/play/?lab=1"><title>ELDRA — Central de Treinamento</title><a href="/play/?lab=1">Abrir treinamento</a></html>');
+for (const entry of ['lab', 'adventure']) {
+  mkdirSync(join(root, entry), { recursive: true });
+  cpSync(join(root, 'play/index.html'), join(root, entry, 'index.html'));
+}
 let count = 0;
 function check(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {
