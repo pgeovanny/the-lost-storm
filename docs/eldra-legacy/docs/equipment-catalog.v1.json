@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "status": "design_only",
+  "statUnits": {
+    "physicalAttack": "flat",
+    "physicalDefense": "flat",
+    "maxHP": "flat",
+    "maxResource": "flat",
+    "critChance": "fraction",
+    "attackSpeed": "fraction_additive_to_1",
+    "moveSpeed": "world_units_per_second"
+  },
+  "families": {
+    "brasa": "Pressão ofensiva e crítico",
+    "raiz": "Defesa e sustentação",
+    "fluxo": "Recursos e frequência",
+    "vento": "Mobilidade e evasão"
+  },
+  "effects": {
+    "chain_edge": {
+      "event": "chain_resolved",
+      "description": "Após uma sinergia acertar, recupera 4 de Ímpeto.",
+      "internalCooldown": 6,
+      "limit": "Uma vez por conjuração, não por alvo.",
+      "status": "future"
+    },
+    "guard_return": {
+      "event": "guard_block",
+      "description": "Ao primeiro bloqueio bem-sucedido de uma ativação de Bastião, recupera 4 de Ímpeto.",
+      "internalCooldown": 8,
+      "limit": "Uma vez por ativação; teto global de Ímpeto.",
+      "status": "future"
+    },
+    "resonant_weave": {
+      "event": "resonance_consumed",
+      "description": "Ao consumir Ressonância em técnica acertada, recupera 5 de Ímpeto.",
+      "internalCooldown": 8,
+      "limit": "Uma vez por conjuração; cópias do mesmo efeito não acumulam.",
+      "status": "future"
+    },
+    "evasion_stride": {
+      "event": "dodge_successful_avoid",
+      "description": "Ao evitar um ataque que acertaria durante a janela de evasão, ganha +10% de velocidade de movimento por 1,5 s.",
+      "internalCooldown": 8,
+      "limit": "Não concede invulnerabilidade adicional nem reduz a recarga; não ativa só por pressionar Shift.",
+      "status": "future"
+    },
+    "basic_return": {
+      "event": "basic_hit",
+      "description": "A cada quarto básico acertado, recupera 3 de Ímpeto adicionais.",
+      "internalCooldown": 4,
+      "limit": "Contador por herói; um evento por ataque, sem encadear procs.",
+      "status": "future"
+    }
+  },
+  "items": [
+    {
+      "id": "vg_ferrovel",
+      "name": "Ferrovel",
+      "slot": "weapon",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "classes": [
+        "guardian"
+      ],
+      "family": "brasa",
+      "stats": {
+        "physicalAttack": 4
+      },
+      "effect": null,
+      "art": "Aço frio, guarda de ouro fosco, punho azul escuro; arte frontal aprovada.",
+      "appearanceId": "vg_ferrovel_appearance",
+      "iconId": "vg_ferrovel_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "playable_prototype"
+    },
+    {
+      "id": "vg_casca_talvar",
+      "name": "Casca de Talvar",
+      "slot": "offhand",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "classes": [
+        "guardian"
+      ],
+      "family": "raiz",
+      "stats": {
+        "physicalDefense": 6
+      },
+      "effect": null,
+      "art": "Escudo circular azul profundo, estrela e aro dourado; arte frontal aprovada.",
+      "appearanceId": "vg_casca_talvar_appearance",
+      "iconId": "vg_casca_talvar_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "playable_prototype"
+    },
+    {
+      "id": "vg_trama_varda",
+      "name": "Trama de Varda",
+      "slot": "chest",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "classes": [
+        "guardian"
+      ],
+      "family": "raiz",
+      "stats": {
+        "maxHP": 15,
+        "physicalDefense": 3
+      },
+      "effect": null,
+      "art": "Armadura de placas prateadas e tecido azul, detalhes ouro fosco; arte frontal aprovada.",
+      "appearanceId": "vg_trama_varda_appearance",
+      "iconId": "vg_trama_varda_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "playable_prototype"
+    },
+    {
+      "id": "vg_aletas_nim",
+      "name": "Aletas de Nim",
+      "slot": "wings",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "classes": [
+        "guardian"
+      ],
+      "family": "vento",
+      "stats": {
+        "moveSpeed": 8
+      },
+      "effect": null,
+      "art": "Asas curtas de penas azuis e armação dourada; arte frontal aprovada.",
+      "appearanceId": "vg_aletas_nim_appearance",
+      "iconId": "vg_aletas_nim_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "playable_prototype"
+    },
+    {
+      "id": "vg_fagulha_veyra",
+      "name": "Fagulha de Veyra",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "requiredLevel": 5,
+      "classes": [
+        "guardian"
+      ],
+      "family": "brasa",
+      "stats": {
+        "physicalAttack": 6,
+        "critChance": 0.02
+      },
+      "effect": null,
+      "art": "Espada afilada de aço azulado, guarda assimétrica e detalhe âmbar.",
+      "appearanceId": "vg_fagulha_veyra_appearance",
+      "iconId": "vg_fagulha_veyra_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_nervo_ferro",
+      "name": "Nervo de Ferro",
+      "slot": "offhand",
+      "rarity": "uncommon",
+      "requiredLevel": 5,
+      "classes": [
+        "guardian"
+      ],
+      "family": "raiz",
+      "stats": {
+        "physicalDefense": 9,
+        "maxHP": 8
+      },
+      "effect": null,
+      "art": "Escudo de placas sobrepostas, metal fosco, nervura de bronze.",
+      "appearanceId": "vg_nervo_ferro_appearance",
+      "iconId": "vg_nervo_ferro_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_veste_surn",
+      "name": "Veste de Surn",
+      "slot": "chest",
+      "rarity": "uncommon",
+      "requiredLevel": 5,
+      "classes": [
+        "guardian"
+      ],
+      "family": "fluxo",
+      "stats": {
+        "maxHP": 18,
+        "maxResource": 10
+      },
+      "effect": null,
+      "art": "Tecido azul petróleo, placas leves prateadas, fivela de cobre.",
+      "appearanceId": "vg_veste_surn_appearance",
+      "iconId": "vg_veste_surn_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_velas_lyrn",
+      "name": "Velas de Lyrn",
+      "slot": "wings",
+      "rarity": "uncommon",
+      "requiredLevel": 5,
+      "classes": [
+        "guardian"
+      ],
+      "family": "vento",
+      "stats": {
+        "moveSpeed": 12
+      },
+      "effect": null,
+      "art": "Asas angulares, penas curtas marfim e bordas azul esverdeado.",
+      "appearanceId": "vg_velas_lyrn_appearance",
+      "iconId": "vg_velas_lyrn_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_talhe_rubro",
+      "name": "Talhe Rubro de Veyra",
+      "slot": "weapon",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "brasa",
+      "stats": {
+        "physicalAttack": 8,
+        "critChance": 0.02
+      },
+      "effect": "chain_edge",
+      "art": "Lâmina escura com veio âmbar e ponta bifurcada; breve centelha após sinergia.",
+      "appearanceId": "vg_talhe_rubro_appearance",
+      "iconId": "vg_talhe_rubro_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_anelha_talvar",
+      "name": "Anelha de Talvar",
+      "slot": "offhand",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "raiz",
+      "stats": {
+        "physicalDefense": 12,
+        "maxHP": 12
+      },
+      "effect": "guard_return",
+      "art": "Escudo circular com anéis de aço e cobre, centro verde mineral.",
+      "appearanceId": "vg_anelha_talvar_appearance",
+      "iconId": "vg_anelha_talvar_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_coura_surn",
+      "name": "Coura de Surn",
+      "slot": "chest",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "fluxo",
+      "stats": {
+        "maxHP": 25,
+        "maxResource": 15
+      },
+      "effect": "resonant_weave",
+      "art": "Peitoral de prata azulada com tecido, pequenos selos de cobre.",
+      "appearanceId": "vg_coura_surn_appearance",
+      "iconId": "vg_coura_surn_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_plumas_vesperais",
+      "name": "Plumas Vesperais",
+      "slot": "wings",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "vento",
+      "stats": {
+        "moveSpeed": 15
+      },
+      "effect": "evasion_stride",
+      "art": "Asas de penas verde petróleo, pontas marfim e bronze, abertura breve na esquiva.",
+      "appearanceId": "vg_plumas_vesperais_appearance",
+      "iconId": "vg_plumas_vesperais_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_fio_helvar",
+      "name": "Fio de Helvar",
+      "slot": "weapon",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "fluxo",
+      "stats": {
+        "physicalAttack": 6,
+        "attackSpeed": 0.08
+      },
+      "effect": "basic_return",
+      "art": "Lâmina estreita de prata clara com sulco azul; rastro sutil nos básicos.",
+      "appearanceId": "vg_fio_helvar_appearance",
+      "iconId": "vg_fio_helvar_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_muralha_nim",
+      "name": "Muralha de Nim",
+      "slot": "offhand",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "raiz",
+      "stats": {
+        "physicalDefense": 16
+      },
+      "effect": "guard_return",
+      "art": "Escudo alto de madeira fossilizada e ferro, sem brilho permanente.",
+      "appearanceId": "vg_muralha_nim_appearance",
+      "iconId": "vg_muralha_nim_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_ardor_varda",
+      "name": "Ardor de Varda",
+      "slot": "chest",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "brasa",
+      "stats": {
+        "maxHP": 20,
+        "critChance": 0.03
+      },
+      "effect": null,
+      "art": "Armadura leve, couro escuro, placas bronze e faixa cor de brasa.",
+      "appearanceId": "vg_ardor_varda_appearance",
+      "iconId": "vg_ardor_varda_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    },
+    {
+      "id": "vg_eco_surn",
+      "name": "Eco de Surn",
+      "slot": "wings",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "classes": [
+        "guardian"
+      ],
+      "family": "fluxo",
+      "stats": {
+        "maxResource": 15
+      },
+      "effect": "resonant_weave",
+      "art": "Asas em lâminas flexíveis de tecido azul, costuras luminosas discretas.",
+      "appearanceId": "vg_eco_surn_appearance",
+      "iconId": "vg_eco_surn_icon",
+      "acquisition": "unassigned",
+      "version": 1,
+      "status": "design_only"
+    }
+  ]
+}

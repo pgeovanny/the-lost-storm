@@ -1,0 +1,19 @@
+/* ELDRA: shared level contract */
+(function(){'use strict';function progressionRules(){
+ const MAX=600,CONTENT=30,eras=['Despertar','Consagração','Dominação','Ascensão','Transcendência','Eternidade'];
+ const level=n=>Math.max(1,Math.min(MAX,Math.floor(Number(n)||1)));
+ const cap=n=>Math.max(CONTENT,level(n)); // grandfather existing adventure levels
+ const legacyXP=n=>{n=level(n);return n===MAX?0:n<=30?Math.round(76+20*n+2.2*n*n):Math.round(100*n*(1+n/180+n*n/180000))};const xpNext=n=>{n=level(n);return Math.round(legacyXP(n)*(n<=10?3.6:n<=30?3.6-(n-10)*.045:2.7))};
+ const era=n=>eras[Math.min(5,Math.floor((level(n)-1)/100))];
+ const monsterLevel=m=>level(m.level||({slime:1,goblin:8,boss:25}[m.type]||1));
+ function reward(m,hero){if(m.type==='dummy')return 0;const ml=monsterLevel(m),gap=level(hero)-ml;const mult=gap<=0?1+Math.min(0.35,-gap*.015):gap<=5?1:Math.max(0,1-(gap-5)/20);const type=m.rank==='boss'?7:m.rank==='elite'?2.7:m.zoneId?1:m.type==='boss'?5:m.type==='goblin'?1.35:1;return Math.floor((m.zoneId?21+ml*2.05:20*(1+ml*.045+ml*ml/24000))*type*mult)}
+ function advance(current,amount,ceiling=CONTENT){let l=level(current.level),limit=Math.min(MAX,Math.max(l,level(ceiling))),xp=Math.max(0,Math.floor(Number(current.xp)||0))+Math.max(0,Math.floor(Number(amount)||0));while(l<limit&&xp>=xpNext(l)){xp-=xpNext(l);l++}if(l>=limit)xp=0;return{level:l,xp}}
+ const effective=n=>{n=Math.max(0,Math.min(600,Number(n)||0));return Math.min(n,50)+.6*Math.min(100,Math.max(0,n-50))+.3*Math.min(150,Math.max(0,n-150))+.1*Math.max(0,n-300)};
+ const band=n=>Math.min(600,Math.max(1,25*Math.floor(level(n)/25)));
+ const itemLevel=(minimum,n)=>Math.max(level(minimum),n==null?level(minimum):band(n));
+ const itemScale=(minimum,n)=>1+Math.max(0,itemLevel(minimum,n)-level(minimum))*.008;
+ const petCap=n=>Math.min(120,Math.max(1,5+Math.floor(level(n)/2)+Math.min(15,Math.floor(level(n)/2))));
+ function power(q,cls,mastery={},petLevel=0){const atk=cls==='arcanist'?q.magicAttack:q.physicalAttack,pen=cls==='arcanist'?q.magicPenetration:q.armorPenetration;const ranks=Object.values(mastery).reduce((x,y)=>x+(Number(y)||0),0);const offense=atk*5*(1+q.critChance*(q.critMultiplier-1))*q.attackSpeed*(1+q.basicDamage*.55+q.skillDamage*.45)/(1-q.cooldownReduction)*(1+Math.min(100,pen)*.006)*(1+Math.min(60,ranks)*.008);const defense=q.maxHP*.65*(1+q.physicalDefense*.009+q.magicDefense*.006)/(1-q.absorption)/(1-q.blockChance*.35)*(1+q.healthRegen*.025+q.lifeSteal*.4)*(1+window.ELDRA_ELEMENTS.mean(q)*.65);const mobility=q.moveSpeed*.35*(1+q.cooldownReduction*.4);return{offense:Math.round(offense),defense:Math.round(defense),mobility:Math.round(mobility),total:Math.round(offense+defense+mobility+Math.max(0,petLevel)*.5)}}
+ return{MAX,CONTENT,level,cap,xpNext,legacyXP,era,monsterLevel,reward,advance,effective,band,itemLevel,itemScale,petCap,power};
+}
+window.ELDRA_LEVELS=progressionRules();})();

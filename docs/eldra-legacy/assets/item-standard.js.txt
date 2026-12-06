@@ -1,0 +1,82 @@
+/* ELDRA — Item Standard 1.0. Shared rules, independent of loot source or renderer. */
+(function(){'use strict';
+const classes={
+ guardian:{name:'Vanguarda',role:'Combate físico, impacto e proteção',live:true,resource:'impeto',primary:'physicalAttack',penetration:'armorPenetration',weapons:['sword','hammer','spear'],offhands:['shield'],armor:'plate',profiles:['damage','defense','speed','skills','balanced']},
+ arcanist:{name:'Runomante',role:'Magia, controle e conjuração',live:true,resource:'mana',primary:'magicAttack',penetration:'magicPenetration',weapons:['scepter','staff','wand'],offhands:['tome','focus'],armor:'cloth',profiles:['damage','skills','balanced','defense']},
+ ranger:{name:'Rastreador',role:'Precisão à distância, mobilidade e cadência',live:false,resource:'concentracao',primary:'physicalAttack',penetration:'armorPenetration',weapons:['bow','crossbow','longbow'],offhands:['quiver'],armor:'leather',profiles:['damage','speed','skills','balanced']},
+ shadow:{name:'Lâmina do Véu',role:'Ataques rápidos, críticos e sustentação',live:false,resource:'energia',primary:'physicalAttack',penetration:'armorPenetration',weapons:['daggers','dualblade','claws'],offhands:['offblade'],armor:'leather',profiles:['damage','speed','skills','balanced']}
+};
+const def=(label,short,unit,cap,budget,power)=>({label,short,unit,cap,budget,power});
+const attributes={
+physicalAttack:def('Ataque físico','ATQ','flat',null,2.2,1),magicAttack:def('Ataque mágico','MAG','flat',null,2.2,1),
+physicalDefense:def('Defesa física','DEF','flat',null,2.2,1),magicDefense:def('Resistência mágica','RES','flat',null,2,1.2),
+maxHP:def('Vida máxima','VIT','flat',null,6,3),maxResource:def('Reserva de recurso','RCR','flat',null,5,2.5),
+critChance:def('Chance crítica','CRT','pct',.6,.012,.006),critMultiplier:def('Dano crítico','DCR','pct',2.8,.035,.018),
+armorPenetration:def('Penetração física','PEN','flat',null,1,.6),magicPenetration:def('Penetração mágica','PMG','flat',null,1,.6),
+moveSpeed:def('Velocidade de movimento','AGI','flat',310,2.5,1.8),attackSpeed:def('Velocidade de ataque','VEL','pct',1.65,.014,.007),
+cooldownReduction:def('Redução de recarga','REC','pct',.35,.012,.006),healthRegen:def('Regeneração vital','RV','flat',6,.14,.08),resourceRegen:def('Fluxo','FLX','flat',null,.16,.10),
+absorption:def('Absorção de dano','ABS','pct',.20,.012,.006),blockChance:def('Chance de bloqueio','BLQ','pct',.35,.025,.012),
+lifeSteal:def('Roubo de vida','ROU','pct',.10,.012,.006),basicDamage:def('Dano de ataques básicos','DBA','pct',.30,.025,.012),
+skillDamage:def('Dano de técnicas','DTE','pct',.30,.025,.012),bossDamage:def('Dano contra chefes','DCH','pct',.25,.035,.017)
+};
+const elements=window.ELDRA_ELEMENTS;for(const el of Object.values(elements.elements))attributes[el.stat]=def('Resistência a '+el.name,'RES '+el.name,'pct',elements.cap,.025,.015);const reserved=['tenacity'];
+const slotPools={
+ weapon:['physicalAttack','attackSpeed','critChance','critMultiplier','armorPenetration','resourceRegen','cooldownReduction','maxHP','basicDamage','skillDamage','bossDamage','lifeSteal'],
+ offhand:['physicalDefense','maxHP','magicDefense','healthRegen','cooldownReduction','armorPenetration','physicalAttack','absorption','blockChance'],
+ chest:['physicalDefense','maxHP','magicDefense','healthRegen','physicalAttack','resourceRegen','cooldownReduction','absorption'],
+ legs:['physicalDefense','maxHP','magicDefense','healthRegen','moveSpeed','cooldownReduction','armorPenetration','absorption'],
+ boots:['moveSpeed','physicalDefense','attackSpeed','cooldownReduction','healthRegen','magicDefense','maxHP'],
+ wings:['moveSpeed','resourceRegen','physicalAttack','cooldownReduction','maxHP','critMultiplier','magicDefense','skillDamage'],
+ ring:['physicalAttack','critChance','critMultiplier','armorPenetration','resourceRegen','cooldownReduction','maxHP','magicDefense','attackSpeed','healthRegen','lifeSteal','basicDamage','skillDamage','bossDamage']
+};
+function pool(classId,slot){const c=classes[classId]||classes.guardian;return [...new Set((slotPools[slot]||[]).map(k=>c.primary==='magicAttack'?(k==='physicalAttack'?'magicAttack':k==='armorPenetration'?'magicPenetration':k):k).filter(k=>k!=='blockChance'||c===classes.guardian))]}
+const signatures={
+ sword:['Fio Incansável','basicDamage',.035],hammer:['Impacto Titânico','skillDamage',.035],spear:['Ponta Inexorável','bossDamage',.04],
+ scepter:['Verbo Primordial','skillDamage',.035],staff:['Coroa Arcana','resourceRegen',.3],wand:['Pulso Rúnico','cooldownReduction',.02],
+ bow:['Mira Inabalável','critChance',.02],crossbow:['Disparo Perfurante','bossDamage',.04],longbow:['Cadência do Horizonte','basicDamage',.035],
+ daggers:['Fome do Véu','lifeSteal',.015],dualblade:['Dança de Lâminas','basicDamage',.035],claws:['Ruptura Feral','critMultiplier',.06],
+ offhand:['Égide Imortal','absorption',.025],chest:['Coração Inabalável','maxHP',12],legs:['Raiz Eterna','healthRegen',.35],boots:['Passo Imponderável','moveSpeed',6],wings:['Horizonte Infinito','cooldownReduction',.02],ring:['Convergência','critChance',.015]
+};
+function signature(item){const d=signatures[item.weaponType]||signatures[item.slot];return d?{name:d[0],stats:{[d[1]]:d[2]}}:null}
+const sets=[
+ {name:'Barreira Cristalina',text:'Ao receber um golpe que deixaria sua vida abaixo de 35%, absorve até 6% da vida máxima. Recarga 25 s.',cooldown:25},
+ {name:'Ciclo Vivo',text:'Ao derrotar um inimigo real, recupera 3% da vida máxima. Recarga 10 s.',cooldown:10},
+ {name:'Descarga de Lyrn',text:'O primeiro ataque básico elegível causa +15% de dano. Recarga 8 s.',cooldown:8},
+ {name:'Sentença do Ocaso',text:'Causa +6% de dano contra alvos com até 30% da vida.',cooldown:0},
+ {name:'Chama Perene',text:'Ao acertar uma técnica, recupera 4% do recurso máximo. Recarga 12 s.',cooldown:12}
+];
+const setBonuses=[
+ {two:{maxHP:5},four:{physicalDefense:2,maxHP:5},six:{maxHP:8,magicDefense:2}},
+ {two:{maxHP:8},four:{healthRegen:.25,maxHP:5},six:{healthRegen:.35}},
+ {two:{moveSpeed:5},four:{attackSpeed:.025,cooldownReduction:.015},six:{moveSpeed:4,cooldownReduction:.015}},
+ {two:{armorPenetration:2},four:{physicalAttack:2,critMultiplier:.035},six:{critChance:.015,armorPenetration:1}},
+ {two:{maxHP:10},four:{resourceRegen:.25,physicalAttack:1},six:{resourceRegen:.3,physicalAttack:2}}
+];
+function activeSets(gear,catalog){const counts=[0,0,0,0,0];for(const [k,on] of Object.entries(gear.equipped))if(on&&!k.startsWith('ring')){const item=catalog[gear.selected[k]],f=item?.family;if(!item?.starter&&Number.isInteger(f))counts[f]++}return counts}
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function outgoing(s,raw,{basic=false,boss=false,pet=false}={}){if(pet)return raw;return raw*(1+(basic?s.basicDamage||0:s.skillDamage||0)+(boss?s.bossDamage||0:0))}
+function incoming(s,raw,{shield=false,random=Math.random}={}){const blocked=shield&&s.blockChance>0&&random()<s.blockChance;return{damage:Math.max(0,raw*(1-(s.absorption||0))*(blocked?.65:1)),blocked}}
+function sustain(s,damage,maxHP,pet=false){return pet?0:Math.min(maxHP*.04,Math.max(0,damage)*(s.lifeSteal||0))}
+function runtime(){let ready={};function proc(i,t){if(t<(ready[i]||0))return false;ready[i]=t+sets[i].cooldown;return true}return{reset(){ready={}},state:()=>({...ready}),restore:s=>{ready={...s}},hit(counts,spec,target,t){if(spec.id==='familiar'||target.type==='dummy')return{factor:1,resource:0};let factor=1,resource=0;if(counts[2]>=6&&['basic','arcBasic'].includes(spec.id)&&proc(2,t))factor*=1.15;if(counts[3]>=6&&target.hp/Math.max(1,target.max)<=.30)factor*=1.06;if(counts[4]>=6&&!['basic','arcBasic'].includes(spec.id)&&proc(4,t))resource=.04;return{factor,resource}},hurt(counts,damage,hp,maxHP,t){if(damage>0&&counts[0]>=6&&hp-damage<maxHP*.35&&proc(0,t))return Math.max(0,damage-maxHP*.06);return damage},kill(counts,target,maxHP,t,pet=false){return !pet&&target.type!=='dummy'&&counts[1]>=6&&proc(1,t)?maxHP*.03:0}}}
+function blueprint(classId,family,lv){const c=classes[classId];if(!c)return[];return [...c.weapons.map(weaponType=>({slot:'weapon',weaponType,primary:[c.primary,weaponType==='staff'||weaponType==='scepter'?'resourceRegen':weaponType==='crossbow'||weaponType==='hammer'||weaponType==='spear'?c.penetration:'attackSpeed']})),{slot:'offhand',weaponType:c.offhands[0],primary:c.primary==='magicAttack'?['magicDefense','resourceRegen']:['physicalDefense','maxHP']},{slot:'chest',primary:['physicalDefense','maxHP']},{slot:'legs',primary:['physicalDefense','maxHP']},{slot:'boots',primary:['moveSpeed','physicalDefense']},{slot:'wings',primary:['moveSpeed','resourceRegen']},{slot:'ring',variant:1,primary:[c.primary,'critChance']},{slot:'ring',variant:2,primary:['maxHP','cooldownReduction']}].map((x,i)=>({...x,id:classId+'-'+family+'-'+(x.weaponType||x.slot+(x.variant||'')),classId,family,lv,armor:c.armor,pool:pool(classId,x.slot),status:c.live?'active':'reserved'}))}
+const advancedEchoes=[
+ ['colosso','Eco do Colosso','offhand',{blockChance:.05},'guardian','Ascendente'],
+ ['muralha','Eco da Muralha','chest',{absorption:.025},'guardian','Soberano'],
+ ['carrasco','Eco do Carrasco','weapon',{bossDamage:.06},'guardian','Soberano'],
+ ['sanguessuga','Eco da Sanguessuga','ring',{lifeSteal:.02},'guardian','Ascendente'],
+ ['duelista','Eco do Duelista','boots',{attackSpeed:.025},'guardian','Ressonante'],
+ ['orbe','Eco do Orbe Solar','wings',{skillDamage:.035},'guardian','Ressonante']
+].map(([id,name,slot,stats,classId,quality])=>({id,name,slot,stats,classId,quality,status:'arena'}));
+const futureEchoes=[
+ ['arcanum','Eco do Oráculo','weapon',{magicAttack:3},'arcanist','Soberano'],
+ ['runa','Eco do Arquimago','offhand',{magicPenetration:2,resourceRegen:.18},'arcanist','Ascendente'],
+ ['cometa','Eco do Cometa','ring',{skillDamage:.035},'arcanist','Ressonante'],
+ ['falcao','Eco do Falcão','weapon',{critChance:.025},'ranger','Ascendente'],
+ ['aljava','Eco da Aljava Eterna','offhand',{basicDamage:.04},'ranger','Soberano'],
+ ['passaro','Eco do Vento Errante','boots',{moveSpeed:5},'ranger','Ressonante'],
+ ['espectro','Eco do Espectro','weapon',{lifeSteal:.025},'shadow','Soberano'],
+ ['lua','Eco da Lua Partida','offhand',{critMultiplier:.06},'shadow','Ascendente'],
+ ['sombra','Eco da Sombra Veloz','ring',{attackSpeed:.035},'shadow','Ressonante']
+].map(([id,name,slot,stats,classId,quality])=>({id,name,slot,stats,classId,quality,status:'reserved'}));
+window.ELDRA_ITEM_RULES={version:1,classes,attributes,reserved,pool,signature,sets,setBonuses,activeSets,outgoing,incoming,sustain,runtime,blueprint,advancedEchoes,futureEchoes};
+})();

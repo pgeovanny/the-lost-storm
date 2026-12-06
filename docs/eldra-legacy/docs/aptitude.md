@@ -1,0 +1,11 @@
+# Essência do Herói — 2.35 (rascunho)
+- 1 PA por nível, incluindo 1 no nível inicial. Independente dos PM.
+- Força: +0,55 ataque físico; +0,25 defesa física.
+- Intelecto: +0,55 ataque mágico; +0,30 resistência mágica; +0,6 reserva; +0,025 fluxo/s; +0,15 p.p. redução de recarga.
+- Vigor: +3 vida; +0,30 defesa física; +0,15 resistência mágica.
+- Agilidade: +0,4 p.p. velocidade de ataque; +0,15 p.p. chance crítica; +0,7 movimento.
+- Pontos por classe, compartilhados entre Doutrinas da mesma classe. Migração de personagens existentes: orçamento igual ao nível, sem pontos previamente distribuídos.
+- Prévia antes da confirmação; Shift permite distribuir até 5 pontos. Confirmação gratuita. Redução após confirmação apenas via redistribuição integral: primeira grátis por classe; demais custam max(20,2*PA investidos) ouro na clareira, fora de combate.
+- Mantém limites do sistema de itens. Arena utiliza cópia isolada; equipamentos inteligentes incluem aptidões no estado base e projetado.
+- Runomante experimental passa a usar ataque mágico, crítico e recargas em suas ações legadas. Árvore e classes futuras não estão concluídas. Resistências elementais continuam reservadas, não exibidas como valores fictícios.
+- Parâmetros provisórios, ainda precisam de testes de navegador e balanceamento econômico. Persistência local.

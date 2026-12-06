@@ -1,0 +1,9 @@
+/* Shared priority helpers for class-specific combat profiles. */
+(function(root){'use strict';
+const modes={balanced:{label:'Adaptativa',order:['abyss','frost','grove','storm','eclipse','ember']},offense:{label:'Explosão',order:['eclipse','abyss','storm','ember','grove','frost']},control:{label:'Controle de grupos',order:['frost','grove','storm','abyss','eclipse','ember']},boss:{label:'Chefe',order:['eclipse','abyss','ember','storm','frost','grove']},safe:{label:'Sobrevivência',order:['barrier','frost','grove','abyss','storm','ember','eclipse']}};
+const allowed=(defs)=>defs.filter(d=>!d.passive&&d.kind!=='blink').map(d=>d.id);
+function clean(raw,defs){const ids=allowed(defs);return{interval:[0,5,10,15,20,30,45,60].includes(raw?.interval)?raw.interval:0,mode:Object.hasOwn(modes,raw?.mode)?raw.mode:'balanced',combo:Array.isArray(raw?.combo)?[...new Set(raw.combo)].filter(id=>ids.includes(id)):null}}
+function recommended(mode,learned,ctx={}){let key=Object.hasOwn(modes,mode)?mode:'balanced';if(key==='balanced'){if(ctx.hp<.55)key='safe';else if(ctx.boss)key='boss';else if(ctx.enemies>=3)key='control'}const order=[...modes[key].order];if(!order.includes('barrier'))order.push('barrier');return order.filter(id=>learned.includes(id))}
+function priority(config,learned,ctx){return config.combo===null?recommended(config.mode,learned,ctx):config.combo.filter(id=>learned.includes(id))}
+root.ELDRA_AUTO_PRIORITY={modes,clean,recommended,priority};
+})(typeof window==='undefined'?globalThis:window);
