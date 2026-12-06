@@ -20,8 +20,8 @@ import type { BagAction } from './trade-actions.ts';
 import { bagAction, inventoryHint } from './trade-actions.ts';
 
 const INVENTORY = {
-  hintEquipped: 'unequip',
-  dropAsk: 'Drop?',
+  hintEquipped: 'desequipar',
+  dropAsk: 'Descartar?',
   dropConfirmMs: 2600,
 } as const;
 
@@ -35,13 +35,13 @@ const WINDOW_TIMERS: PressTimers = {
 };
 
 const SLOT_TITLES: Readonly<Record<ItemSlot, string>> = {
-  weapon: 'Weapon',
-  head: 'Head',
-  chest: 'Chest',
-  hands: 'Hands',
-  legs: 'Legs',
-  feet: 'Feet',
-  charm: 'Charm',
+  weapon: 'Arma',
+  head: 'Capacete',
+  chest: 'Peitoral',
+  hands: 'Luvas',
+  legs: 'Calças',
+  feet: 'Botas',
+  charm: 'Amuleto',
 };
 
 interface CellView {
@@ -62,7 +62,7 @@ export function createInventoryPanel(parent: HTMLElement, context: HudContext): 
   element.addEventListener('contextmenu', (event: MouseEvent): void => {
     event.preventDefault();
   });
-  label('panel-title', 'Inventory', element);
+  label('panel-title', 'Mochila', element);
 
   const equipRow: HTMLDivElement = el('div', 'equip-row', element);
   const grid: HTMLDivElement = el('div', 'inv-grid', element);

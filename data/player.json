@@ -1,9 +1,33 @@
 {
   "heroes": [
-    {"id": "man", "name": "Man", "rig": "hero_man", "names": "man", "voice": "iP95p4xoKVk53GoZ742B"},
-    {"id": "woman", "name": "Woman", "rig": "hero_woman", "names": "woman", "voice": "EXAVITQu4vr4xnSDxMaL"},
-    {"id": "wight_man", "name": "Wight man", "rig": "hero_wight_man", "names": "man", "voice": "N2lVS1w4EtoT3dr4eOWO"},
-    {"id": "wight_woman", "name": "Wight woman", "rig": "hero_wight_woman", "names": "woman", "voice": "XrExE9yKIg1WjnnlVkGX"}
+    {
+      "id": "man",
+      "name": "Vanguarda",
+      "rig": "hero_man",
+      "names": "man",
+      "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    {
+      "id": "woman",
+      "name": "Humana",
+      "rig": "hero_woman",
+      "names": "woman",
+      "voice": "EXAVITQu4vr4xnSDxMaL"
+    },
+    {
+      "id": "wight_man",
+      "name": "Etéreo",
+      "rig": "hero_wight_man",
+      "names": "man",
+      "voice": "N2lVS1w4EtoT3dr4eOWO"
+    },
+    {
+      "id": "wight_woman",
+      "name": "Etérea",
+      "rig": "hero_wight_woman",
+      "names": "woman",
+      "voice": "XrExE9yKIg1WjnnlVkGX"
+    }
   ],
   "radius": 0.5,
   "baseStats": {
@@ -47,28 +71,109 @@
   ],
   "levelCooldown": {
     "recoveryPerLevel": 0.025,
-    "requiresAny": ["stone_thunderclap", "stone_banked_fire", "stone_fire_burst"],
-    "skills": ["thunderclap", "thunderclap_gathered", "thunderclap_standing", "bellows", "held_breath", "banked_fire", "flashover", "fire_burst", "firewall", "ember_swift"]
+    "requiresAny": [
+      "stone_thunderclap",
+      "stone_banked_fire",
+      "stone_fire_burst"
+    ],
+    "skills": [
+      "thunderclap",
+      "thunderclap_gathered",
+      "thunderclap_standing",
+      "bellows",
+      "held_breath",
+      "banked_fire",
+      "flashover",
+      "fire_burst",
+      "firewall",
+      "ember_swift"
+    ]
   },
   "skillBook": [
-    {"skill": "cleave", "level": 1},
-    {"skill": "dodge_roll", "level": 1, "when": [{"type": "flag", "flag": "roll_taught", "is": "yes"}]}
+    {
+      "skill": "cleave",
+      "level": 1
+    },
+    {
+      "skill": "dodge_roll",
+      "level": 1
+    },
+    {
+      "skill": "thunderclap",
+      "level": 1
+    }
   ],
   "skillBar": [
-    { "skill": "cleave", "bindings": ["mouse_left"], "label": "LMB" },
-    { "skill": null, "bindings": ["KeyQ"], "label": "Q" },
-    { "skill": null, "bindings": ["KeyW", "mouse_right"], "label": "W" },
-    { "skill": null, "bindings": ["KeyE"], "label": "E" },
-    { "skill": null, "bindings": ["KeyR"], "label": "R" },
-    { "skill": "dodge_roll", "bindings": ["Space"], "label": "Space" },
-    { "skill": "ember_swift", "bindings": ["KeyG"], "label": "G", "whenLearned": true }
+    {
+      "skill": "cleave",
+      "bindings": [
+        "mouse_left"
+      ],
+      "label": "ATQ"
+    },
+    {
+      "skill": "thunderclap",
+      "bindings": [
+        "KeyQ"
+      ],
+      "label": "Q"
+    },
+    {
+      "skill": null,
+      "bindings": [
+        "KeyW",
+        "mouse_right"
+      ],
+      "label": "W"
+    },
+    {
+      "skill": null,
+      "bindings": [
+        "KeyE"
+      ],
+      "label": "E"
+    },
+    {
+      "skill": null,
+      "bindings": [
+        "KeyR"
+      ],
+      "label": "R"
+    },
+    {
+      "skill": "dodge_roll",
+      "bindings": [
+        "Space"
+      ],
+      "label": "Espaço"
+    },
+    {
+      "skill": "ember_swift",
+      "bindings": [
+        "KeyG"
+      ],
+      "label": "G",
+      "whenLearned": true
+    }
   ],
   "xp": {
     "base": 105,
     "growth": 1.332,
-    "after": { "from": 9, "growth": 1.17 },
+    "after": {
+      "from": 9,
+      "growth": 1.17
+    },
     "maxLevel": 60,
-    "gap": { "band": 5, "widenEvery": 10, "soft": 2, "power": 3, "floor": 0.05, "above": true }
+    "gap": {
+      "band": 5,
+      "widenEvery": 10,
+      "soft": 2,
+      "power": 3,
+      "floor": 0.05,
+      "above": true,
+      "model": "eldra"
+    },
+    "model": "eldra"
   },
   "startingItems": [
     "rusted_blade",
@@ -77,36 +182,104 @@
     "traveller_boots"
   ],
   "dressedFlag": "traveller_dressed",
-  "neverWears": ["leather_hood", "sackcloth_cowl", "torn_hood", "still_hood", "mender_hood", "keeper_hood", "warden_hood", "traveller_hood"],
-  "firstDrop": {"flag": "first_drop", "rarity": "magic"},
+  "neverWears": [
+    "leather_hood",
+    "sackcloth_cowl",
+    "torn_hood",
+    "still_hood",
+    "mender_hood",
+    "keeper_hood",
+    "warden_hood",
+    "traveller_hood"
+  ],
+  "firstDrop": {
+    "flag": "first_drop",
+    "rarity": "magic"
+  },
   "unarmedVisual": null,
-  "inventorySize": 24,
-  "pickupRadius": 2.4, "pickupAim": 2.8, "rootGrace": 1.6, "knockGrace": 1.2,
+  "inventorySize": 100,
+  "pickupRadius": 2.4,
+  "pickupAim": 2.8,
+  "rootGrace": 1.6,
+  "knockGrace": 1.2,
   "turnRate": 9,
   "walkTurnRate": 16,
   "goldMagnetRadius": 3.2,
   "respawnDelay": 1.4,
   "respawnInvulnerability": 3,
-  "deathPenalty": {"minLevel": 1, "xpPercent": 0.1},
-  "resistance": {"armourCap": 0.75, "cap": 0.75, "floor": -1, "tierPenalty": 0.2},
+  "deathPenalty": {
+    "minLevel": 1,
+    "xpPercent": 0.1
+  },
+  "resistance": {
+    "armourCap": 0.75,
+    "cap": 0.75,
+    "floor": -1,
+    "tierPenalty": 0.2
+  },
   "caps": [
-    {"stat": "attackSpeed", "max": 2},
-    {"stat": "critChance", "max": 0.5},
-    {"stat": "moveSpeed", "max": 10.64},
-    {"stat": "damagePercent", "max": 3}
+    {
+      "stat": "attackSpeed",
+      "max": 1.65
+    },
+    {
+      "stat": "critChance",
+      "max": 0.6
+    },
+    {
+      "stat": "moveSpeed",
+      "max": 10.64
+    },
+    {
+      "stat": "damagePercent",
+      "max": 3
+    }
   ],
   "skillCaps": [
-    {"field": "damagePercent", "max": 3},
-    {"field": "areaPercent", "max": 2},
-    {"field": "rangePercent", "max": 1.5},
-    {"field": "durationPercent", "max": 2},
-    {"field": "cooldownPercent", "min": -0.6},
-    {"field": "manaCostPercent", "min": -0.6},
-    {"field": "momentumSteadyPercent", "min": -0.75},
-    {"field": "projectiles", "max": 4},
-    {"field": "pierce", "max": 8},
-    {"field": "chains", "max": 8},
-    {"field": "echo", "max": 1}
+    {
+      "field": "damagePercent",
+      "max": 3
+    },
+    {
+      "field": "areaPercent",
+      "max": 2
+    },
+    {
+      "field": "rangePercent",
+      "max": 1.5
+    },
+    {
+      "field": "durationPercent",
+      "max": 2
+    },
+    {
+      "field": "cooldownPercent",
+      "min": -0.6
+    },
+    {
+      "field": "manaCostPercent",
+      "min": -0.6
+    },
+    {
+      "field": "momentumSteadyPercent",
+      "min": -0.75
+    },
+    {
+      "field": "projectiles",
+      "max": 4
+    },
+    {
+      "field": "pierce",
+      "max": 8
+    },
+    {
+      "field": "chains",
+      "max": 8
+    },
+    {
+      "field": "echo",
+      "max": 1
+    }
   ],
   "manaShows": "costly_skill",
   "tint": "#e8d2bd",

@@ -1,4 +1,5 @@
 export interface XpGap {
+  readonly model?: 'eldra';
   readonly band: number;
   readonly widenEvery: number;
   readonly soft: number;
@@ -13,6 +14,7 @@ export interface XpAfter {
 }
 
 export interface XpCurve {
+  readonly model?: 'eldra';
   readonly base: number;
   readonly growth: number;
   readonly after: XpAfter | null;

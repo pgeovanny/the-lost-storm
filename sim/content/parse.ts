@@ -362,7 +362,7 @@ function player(value: unknown, where: string): PlayerDef {
     skillBar: each(source['skillBar'], `${where}.skillBar`, skillBinding),
     levelCooldown: levelCooldown(source['levelCooldown'], `${where}.levelCooldown`),
     skillBook: each(source['skillBook'], `${where}.skillBook`, skillUnlock),
-    xp: { base: numeric(xp, 'base', `${where}.xp`), growth: numeric(xp, 'growth', `${where}.xp`), after: xpAfter(xp['after'], `${where}.xp.after`), maxLevel: numeric(xp, 'maxLevel', `${where}.xp`), gap: xpGap(xp['gap'], `${where}.xp.gap`) },
+    xp: { ...(xp['model'] === 'eldra' ? { model: 'eldra' as const } : {}), base: numeric(xp, 'base', `${where}.xp`), growth: numeric(xp, 'growth', `${where}.xp`), after: xpAfter(xp['after'], `${where}.xp.after`), maxLevel: numeric(xp, 'maxLevel', `${where}.xp`), gap: xpGap(xp['gap'], `${where}.xp.gap`) },
     startingItems: textList(source, 'startingItems', where),
     dressedFlag: text(source, 'dressedFlag', where),
     firstDrop: firstDrop(source['firstDrop'], `${where}.firstDrop`),
@@ -405,7 +405,7 @@ function xpGap(value: unknown, where: string): XpGap {
   const source: Fields = fields(value, where);
   const floor: number = share(source, 'floor', where);
   if (floor <= 0) throw new ContentError(`${where}.floor`, 'expected a share above zero');
-  return { band: nonNegative(source, 'band', where), widenEvery: positive(source, 'widenEvery', where), soft: positive(source, 'soft', where), power: positive(source, 'power', where), floor, above: flag(source, 'above', where) };
+  return { ...(source['model'] === 'eldra' ? { model: 'eldra' as const } : {}), band: nonNegative(source, 'band', where), widenEvery: positive(source, 'widenEvery', where), soft: positive(source, 'soft', where), power: positive(source, 'power', where), floor, above: flag(source, 'above', where) };
 }
 
 function itemScaling(source: Fields): ItemScaling {

@@ -599,3 +599,5 @@ body.touch .atlas > .panel-close {
 .hud-scroll.fade-bottom {
   --fade-bottom: 14px;
 }
+
+.inventory-panel .inv-grid { max-height: min(42vh, 410px); overflow-y: auto; overscroll-behavior: contain; }

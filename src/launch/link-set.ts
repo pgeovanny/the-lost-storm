@@ -9,4 +9,4 @@ export interface LinkSet {
 
 const LINKS: Links = readLinks(links);
 
-export const LINK_SET: LinkSet = { outbound: outboundLinks(LINKS), share: LINKS.site };
+export const LINK_SET: LinkSet = { outbound: outboundLinks({ ...LINKS, github: 'https://github.com/pgeovanny/the-lost-storm', discord: null, x: null }), share: null };

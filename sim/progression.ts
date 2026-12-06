@@ -1,5 +1,6 @@
 import type { Content, SkillTreeNodeDef, SkillVariant, XpAfter, XpCurve, XpGap, XpReduction } from './content/types.ts';
 import { specialtyClosed, withinSpecialtyLimit } from './specialty.ts';
+import { eldXpNext, eldXpScale } from './eldra/rules.ts';
 
 export interface XpResult {
   readonly level: number;
@@ -8,6 +9,7 @@ export interface XpResult {
 }
 
 export function xpToNextLevel(curve: XpCurve, level: number): number {
+  if (curve.model === 'eldra') return eldXpNext(level);
   const after: XpAfter | null = curve.after;
   if (after === null || level <= after.from) return Math.round(curve.base * Math.pow(curve.growth, level - 1));
   return Math.round(curve.base * Math.pow(curve.growth, after.from - 1) * Math.pow(after.growth, level - after.from));
@@ -18,6 +20,7 @@ export function gapBand(gap: XpGap, heroLevel: number): number {
 }
 
 export function gapScale(gap: XpGap, heroLevel: number, foeLevel: number): number {
+  if (gap.model === 'eldra') return eldXpScale(heroLevel, foeLevel);
   if (foeLevel > heroLevel && !gap.above) return 1;
   const excess: number = Math.max(0, Math.abs(heroLevel - foeLevel) - gapBand(gap, heroLevel));
   if (excess === 0) return 1;
@@ -37,7 +40,7 @@ export function applyXp(curve: XpCurve, level: number, xp: number, gained: numbe
     nextXp -= xpToNextLevel(curve, nextLevel);
     nextLevel += 1;
   }
-  if (nextLevel >= curve.maxLevel) nextXp = Math.min(nextXp, xpToNextLevel(curve, nextLevel));
+  if (nextLevel >= curve.maxLevel) nextXp = curve.model === 'eldra' ? 0 : Math.min(nextXp, xpToNextLevel(curve, nextLevel));
   return { level: nextLevel, xp: nextXp, levelsGained: nextLevel - level };
 }
 

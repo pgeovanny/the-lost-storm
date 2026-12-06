@@ -41,6 +41,7 @@ import type { HeroDef, LineDef, ZoneAmbience as ZoneLight } from '../sim/content
 import type { SaveData } from '../sim/save.ts';
 import { toSave } from '../sim/save.ts';
 import { createWorld } from '../sim/world/create.ts';
+import { createEldraHunt } from './eldra/hunt.ts';
 import { insideAwakeMoment } from '../sim/world/moments.ts';
 import { prepareZonesWork } from '../sim/world/zones.ts';
 import { MAX_STEP, stepWorld } from '../sim/world/step.ts';
@@ -191,10 +192,10 @@ const titleLines: { current: StatusLine | null } = { current: null };
 
 async function start(): Promise<void> {
   const watchAsked: WatchRequest | null = import.meta.env.DEV ? watchRequest(window.location.search, window.location.origin) : null;
-  const serverUrl: string | undefined = watchAsked === null ? import.meta.env.VITE_SERVER_URL : undefined;
+  const serverUrl: string | undefined = undefined;
   const { canvas, title, status, enter, reset, vignette, statusLine, placeLine, mobile, overlayManager, launch }: TitleBoot = bootTitle({ lines: titleLines, serverUrl, build: import.meta.env.VITE_BUILD_ID, inPlay: (): boolean => playing });
   const hurtVignette: HurtVignette = createHurtVignette(vignette);
-  statusLine.show('Loading…');
+  statusLine.show('Carregando ELDRA…');
   const portalSdk: Promise<PortalSdk> = startPortalSdk();
   const unsupported: string | null = unsupportedReason(probeBrowser(window, Array.prototype));
   if (unsupported !== null) throw new UnsupportedBrowser(unsupported);
@@ -221,7 +222,7 @@ async function start(): Promise<void> {
   });
   const keptHero: string | null = save === null ? readHero(createBrowserStore(), content) : null;
   const watching: Watching | null = watchAsked === null ? null : await fetchWatching(content, watchAsked);
-  const world: World = watching !== null ? watchedWorld(watching) : createWorld(content, { now: Date.now(), seed: Date.now() >>> 0, save, opening: true, stash: backend.stash(), gold: backend.gold(), ...(keptHero === null ? {} : { hero: keptHero }) });
+  const world: World = watching !== null ? watchedWorld(watching) : createWorld(content, { now: Date.now(), seed: Date.now() >>> 0, save, opening: false, stash: backend.stash(), gold: backend.gold(), hero: keptHero ?? 'man' });
   if (watching === null) void loadShadeBrain(world, fetchShadeAsset, warnInConsole);
   const needsFor = (gear: WornBases, hero: string | null, appearance?: HeroAppearance): CharacterNeeds => zoneCharacterNeeds(content, world.zone, gear, hero, world.porterUntil > world.now ? content.trade.porter.npc : null, appearance);
   const tracker: Tracker = startTracking({ serverUrl, build: import.meta.env.VITE_BUILD_ID, world, touch: mobile.touch });
@@ -264,6 +265,7 @@ async function start(): Promise<void> {
     if (action !== null) playUi(action);
   };
   const send: (command: Command) => void = sendAfterBreaks(portal, sendNow);
+  const hunt = createEldraHunt(world, send);
   const particles: ParticleSystem = createParticles(stage.scene);
   const weather: Sky = createSky(stage.scene);
   const rain: Rainfall = createRainfall(stage, mobile.quality, gameSettings);
@@ -515,6 +517,7 @@ async function start(): Promise<void> {
     }
     const collected: Command[] = gate.collect ? [...input.collect(dt), ...touch.collect(dt)] : [];
     if (gate.queue && watching === null) {
+      hunt.step(dt, collected.length > 0 || queue.length > 0 || pauseMenu.isOpen || hud.coversScene());
       queue.push(...collected);
       for (const command of collected) tracker.command(command);
     }
@@ -649,7 +652,7 @@ async function start(): Promise<void> {
   if (mobile.quality.tier.backgroundInPlay) {
     window.setTimeout((): void => whenIdle((): void => void loadTheRest().catch((error: unknown): void => warnInConsole(`Loading the remaining characters failed: ${String(error)}`))), GAME.titleArrivalMs);
   }
-  enter.textContent = save === null ? 'Enter' : 'Continue';
+  enter.textContent = save === null ? 'Entrar' : 'Continuar';
   reset.hidden = true;
   title.classList.add('ready');
   portal.ready();
@@ -659,6 +662,7 @@ async function start(): Promise<void> {
     launch.note('pressed_enter');
     tracker.entered();
     playing = true;
+    hunt.show(true);
     markPlaying(document.body, true);
     ladder?.setPlaying(true);
     unlockAudio();
@@ -668,7 +672,7 @@ async function start(): Promise<void> {
   };
   wireTitleKeys(title, enter);
   wireHudAway(document.body, element('hud', HTMLDivElement));
-  const switcher = createCharacterSwitch({ content, world, backend, store: createBrowserStore(), pick, queue, titleBar, rereads: [resetCreator, drawTitleKeys, (): void => launch.rereadPlayed(), (): void => hud.rereadCharacter(), (): void => opening.rereadCharacter(), (): void => minter?.forget(), (): void => keep?.rereadLevel(), wantCarried, (): void => void lobby?.feed.refresh(true)], forget: (known: boolean): void => { entered = known; heroName = null; dirty = false; urgent = false; enter.textContent = known ? 'Continue' : 'Enter'; figureGauge = createFigureGauge(figureJoints(content.rigs.get(heroRig(content, world.player.hero))?.bodyParts ?? {})); }, dress: (hero: string): Promise<void> => loadNeeds(loader, content, dresser, library, needsFor(world.player.equipped, hero, world.player.appearance), loadGate), rebuild: (): Promise<BuiltZone> => showZone([]) });
+  const switcher = createCharacterSwitch({ content, world, backend, store: createBrowserStore(), pick, queue, titleBar, rereads: [resetCreator, drawTitleKeys, (): void => launch.rereadPlayed(), (): void => hud.rereadCharacter(), (): void => opening.rereadCharacter(), (): void => minter?.forget(), (): void => keep?.rereadLevel(), wantCarried, (): void => void lobby?.feed.refresh(true)], forget: (known: boolean): void => { entered = known; heroName = null; dirty = false; urgent = false; enter.textContent = known ? 'Continuar' : 'Entrar'; figureGauge = createFigureGauge(figureJoints(content.rigs.get(heroRig(content, world.player.hero))?.bodyParts ?? {})); }, dress: (hero: string): Promise<void> => loadNeeds(loader, content, dresser, library, needsFor(world.player.equipped, hero, world.player.appearance), loadGate), rebuild: (): Promise<BuiltZone> => showZone([]) });
   const startOver = wireStartOver({ reset, enter, watching: watching !== null, prepare: (): void => {
     dirty = false;
     createHintStore(createBrowserStore()).clear();
@@ -688,6 +692,10 @@ async function start(): Promise<void> {
     begin();
   }
   wireEnter({ enter, begin: openLobby, failed: (): boolean => failed, step: HOST.quickStart ? null : createNameStep({ card: enter.parentElement ?? title, enter, lobby, fresh: save === null, store: createBrowserStore(), body: (): ReturnType<HeroPick['body']> => pick.body(), suggester: createBrowserSuggester(serverUrl), begin: openLobby, account: (): Promise<boolean> => backend.account() }) });
+  if (watching === null) {
+    await Promise.all([effects.ready, bootWarm, switcher.ready()]);
+    if (!playing && !flow.active) { entered = true; begin(); }
+  }
 }
 
 document.documentElement.dataset['boot'] = RETRY.started;
