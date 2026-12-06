@@ -80,12 +80,19 @@ export function readBar(content: Content, value: unknown, learned: readonly stri
   if (!Array.isArray(value)) return learned.reduce((bar: (string | null)[], skill: string): (string | null)[] => placeLearned(content, bar, skill), defaultBar(content));
   const list: readonly unknown[] = value;
   const seen: Set<string> = new Set<string>();
-  return availableSlots(content, learned).map((binding: SkillBinding, slot: number): string | null => {
+  const restored = availableSlots(content, learned).map((binding: SkillBinding, slot: number): string | null => {
     const entry: unknown = slot >= list.length && binding.whenLearned === true ? binding.skill : list[slot];
     if (typeof entry !== 'string' || seen.has(entry) || !learned.includes(entry)) return null;
     seen.add(entry);
     return entry;
   });
+  // Existing ELDRA saves must receive newly introduced techniques without replacing user bindings.
+  for (const skill of learned) {
+    if (!skill.startsWith('eldra_') || restored.includes(skill)) continue;
+    const slot = homeSlot(content, skill);
+    if (slot >= 0 && slot < restored.length && restored[slot] === null) restored[slot] = skill;
+  }
+  return restored;
 }
 
 export function assignSlot(bar: Bar, slot: number, skill: string | null): (string | null)[] {
